@@ -1,0 +1,10 @@
+{
+  "available": [
+    "/images/entities/renders.svg",
+    "/images/entities/downloads.svg",
+    "/images/entities/priority-queue.svg",
+    "/images/entities/commercial-use.svg",
+    "/images/entities/styles.svg"
+  ],
+  "missing": []
+}

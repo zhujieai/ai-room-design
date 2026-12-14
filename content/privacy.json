@@ -1,0 +1,42 @@
+{
+  "title": "Privacy Policy – AI Room Design",
+  "description": "What AI Room Design collects, who processes it, how long it is kept, and how to have it deleted.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy covers everything the site handles: your uploads, your account email, and your payment details.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data-we-handle",
+      "title": "What we handle",
+      "body": "Three kinds of data, each with its own purpose and lifetime.",
+      "items": [
+        {
+          "title": "What you give the tool",
+          "body": "Your uploaded photo and style choice are used only to make your render. They are deleted automatically within 24 hours and are never used to train models."
+        },
+        {
+          "title": "Account email",
+          "body": "Collected only if you sign in, for sign-in, purchases and the receipts and notices that go with them. Kept while your account is open, then deleted on request."
+        },
+        {
+          "title": "Payment details",
+          "body": "Handled entirely by the hosted payment provider at checkout. Card details are never stored by this site."
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "title": "Your rights and how to use them",
+      "body": "You can ask for your account email to be deleted at any time. Write through the [contact page](/contact/) and say which account the request concerns; deletion requests are actioned, not just acknowledged."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy – AI Room Design",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Room Design"
+    }
+  }
+}

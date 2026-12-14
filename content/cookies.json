@@ -1,0 +1,28 @@
+{
+  "title": "Cookie Policy – AI Room Design",
+  "description": "This site sets no advertising or tracking cookies — only what sign-in and checkout need.",
+  "h1": "Cookie Policy",
+  "heroText": "What this site stores in your browser, and why.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies-we-set",
+      "title": "Cookies we set",
+      "body": "Only the cookies that sign-in and checkout need to work. There are no advertising or tracking cookies, so there is no consent banner to click through."
+    },
+    {
+      "id": "withdrawing",
+      "title": "Withdrawing consent",
+      "body": "Because nothing non-essential is set, you can withdraw consent by clearing this site's cookies in your browser. What remains in your account is described in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie Policy – AI Room Design",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Room Design"
+    }
+  }
+}

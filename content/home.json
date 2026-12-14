@@ -1,0 +1,159 @@
+{
+  "title": "AI Room Design: Redesign Your Room from a Photo",
+  "description": "Upload a photo of your room and see it redesigned in your chosen interior style. Free first render, no sign up needed.",
+  "h1": "AI Room Design",
+  "heroText": "Upload a photo of your room and see it redesigned in the style you pick — same walls, same windows, a new look. Your first render is free and needs no sign up.",
+  "ctas": [
+    {
+      "label": "Redesign my room",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works-brief",
+      "title": "How it works",
+      "body": "Three steps take you from your own photo to a photorealistic render of the redesigned space.",
+      "steps": [
+        {
+          "title": "Upload a photo",
+          "body": "Any room type works — a bedroom design you are weighing, a living room, a kitchen. Daylight photos with clear walls give the best result."
+        },
+        {
+          "title": "Pick a style",
+          "body": "Choose from 12 popular interior styles. Prefer calm and uncluttered? The minimalist style is one click away, alongside scandinavian, industrial and more."
+        },
+        {
+          "title": "Get your render",
+          "body": "The render keeps your room's walls, windows and layout and applies the new style to finishes, furniture and colours. An empty room comes back fully furnished, which works as virtual staging before you spend money."
+        }
+      ]
+    },
+    {
+      "id": "styles",
+      "title": "Styles you can try",
+      "body": "Every render uses the same 12-style set, so you can compare looks on your own room rather than on sample photos.",
+      "items": [
+        {
+          "title": "Minimalist style",
+          "body": "Clean lines, few objects, neutral palette. Shows how much lighter a cluttered room can feel."
+        },
+        {
+          "title": "Scandinavian style",
+          "body": "Pale woods, soft textiles, natural light. A safe direction for renters who cannot change the structure."
+        },
+        {
+          "title": "Industrial style",
+          "body": "Exposed materials, darker tones, open plan. Useful for testing a bolder look before committing."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions before you upload",
+      "body": "The short answers to what people ask before their first render, from what it costs to what happens to your photo."
+    },
+    {
+      "id": "try-it",
+      "title": "See your room redesigned",
+      "body": "Upload a photo, pick a style, and the render is on its way — free."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is my first render really free?",
+      "answer": "Yes. Without an account you get 1 render a day, and after signing in with Google you get 30 renders a month. If you need more, Pro costs $9 a month for 90 renders. See the [pricing page](/pricing/) for every plan."
+    },
+    {
+      "question": "Will the render keep my room's shape?",
+      "answer": "It keeps the walls, windows and layout of the room in your photo and changes the style: furniture, colours, materials and decor. It is a visualisation of the same space, not a rebuilt floor plan."
+    },
+    {
+      "question": "Can I use it for virtual staging?",
+      "answer": "Yes. Upload a photo of an empty room and pick a furnished style. The render shows the same room furnished, which is a low-cost way to test staging ideas before listing or renovating."
+    },
+    {
+      "question": "What happens to the photo I upload?",
+      "answer": "It is used to make your render and is then deleted automatically — within 24 hours at the latest — and it is never used to train models. The details are in the [privacy policy](/privacy/)."
+    },
+    {
+      "question": "How does this compare to Interior AI or RoomGPT?",
+      "answer": "Both are established paid services, and as of 15 Dec 2026 each asks you to sign in before you can try anything ([Interior AI pricing](https://interiorai.com/pricing), [RoomGPT](https://roomgpt.io/), read 2026-12-15). Here your first render comes before any sign-up. If a result looks wrong, tell us through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Room Design",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web",
+        "description": "Turn an uploaded room photo into a photorealistic render of the same room redesigned in a chosen interior style.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is my first render really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Without an account you get 1 render a day, and after signing in with Google you get 30 renders a month. If you need more, Pro costs $9 a month for 90 renders."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the render keep my room's shape?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It keeps the walls, windows and layout of the room in your photo and changes the style: furniture, colours, materials and decor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it for virtual staging?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Upload a photo of an empty room and pick a furnished style. The render shows the same room furnished."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to the photo I upload?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is used to make your render and is then deleted automatically, within 24 hours at the latest, and never used to train models."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

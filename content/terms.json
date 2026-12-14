@@ -1,0 +1,33 @@
+{
+  "title": "Terms of Service – AI Room Design",
+  "description": "The terms for using AI Room Design: acceptable use, what renders are, liability, and account termination.",
+  "h1": "Terms of Service",
+  "heroText": "The short terms that govern using this site and buying a plan.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "use",
+      "title": "Using the tool",
+      "body": "Upload only photos you have the right to use. Renders are visualisations of style options: they are not construction documents, design advice, or a guarantee of any real-world result, and you use them at your own judgement."
+    },
+    {
+      "id": "accounts-and-billing",
+      "title": "Accounts, billing and termination",
+      "body": "Paid plans bill through the hosted checkout and renew until cancelled; cancellations and refunds follow the [refund policy](/refund/). We may suspend accounts that abuse the service — for example by uploading material they have no right to use or by circumventing the render quotas."
+    },
+    {
+      "id": "liability-and-affiliation",
+      "title": "Liability and independence",
+      "body": "The site is provided as is, without warranties, and our liability is limited to what you paid us in the current billing period. AI Room Design is independent and not affiliated with, endorsed by, or sponsored by any brand named on this site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service – AI Room Design",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Room Design"
+    }
+  }
+}

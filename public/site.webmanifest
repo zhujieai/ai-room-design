@@ -1,0 +1,16 @@
+{
+  "name": "AI Room Design",
+  "short_name": "AI Room Design",
+  "description": "Upload a photo of your room and see it redesigned in the style you pick. First render free, no sign-up. Compare styles side by side before you renovate.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f6f2ea",
+  "theme_color": "#f6f2ea",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
