@@ -33,8 +33,25 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
   const [result, setResult] = useState<{ renderUrl: string; originalUrl: string } | null>(null);
   const [showOriginal, setShowOriginal] = useState(false);
   const [usedToday, setUsedToday] = useState(false);
-  const [authReady, setAuthReady] = useState(false);
   const [dragOver, setDragOver] = useState(false);
+  const [exampleBusy, setExampleBusy] = useState(false);
+  const renderReady = useRef<boolean | null>(null);
+  const renderBlocker = useRef<string>("");
+
+  // The Worker reports whether the render path is connected (model and
+  // storage). When it is not, the tool says so at once — before an upload —
+  // instead of failing after the wait.
+  useEffect(() => {
+    fetch("/api/usage", { headers: { accept: "application/json" } })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body: any) => {
+        renderReady.current = Boolean(body?.render_ready);
+        renderBlocker.current = typeof body?.render_blocker === "string" ? body.render_blocker : "";
+      })
+      .catch(() => {
+        renderReady.current = null;
+      });
+  }, []);
 
   const fileInput = useRef<HTMLInputElement | null>(null);
   const timers = useRef<number[]>([]);
@@ -67,6 +84,10 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
       event.target.value = "";
       return;
     }
+    applyPhoto(file);
+  }
+
+  function applyPhoto(file: File) {
     const url = URL.createObjectURL(file);
     setPhoto((prev) => {
       if (prev) URL.revokeObjectURL(prev.url);
@@ -78,6 +99,29 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
     setState("idle");
   }
 
+  // The tool's own example: a real, credited room photo shipped with the site,
+  // loaded through the same path as a visitor's own file.
+  async function loadExample() {
+    if (exampleBusy) return;
+    setFailure(null);
+    setExampleBusy(true);
+    try {
+      const response = await fetch(ui.tool.exampleUrl);
+      if (!response.ok) throw new Error(String(response.status));
+      const blob = await response.blob();
+      const file = new File([blob], ui.tool.exampleFile, { type: blob.type || "image/jpeg" });
+      if (file.size > MAX_BYTES) {
+        setFailure({ kind: "input", code: "file_too_large", message: ui.errors.tooLarge });
+        return;
+      }
+      applyPhoto(file);
+    } catch {
+      setFailure({ kind: "retry", code: "example_unavailable", message: ui.errors.failed });
+    } finally {
+      setExampleBusy(false);
+    }
+  }
+
   async function handleFailure(response: Response) {
     const body = (await response.json().catch(() => null)) as any;
     const code = String(body?.error || `http_${response.status}`);
@@ -85,7 +129,6 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
     if (code === "login_required") {
       const resets = body?.allowance?.resets_at;
       setFailure({ kind: "limit", code: "login_required", resetsAt: typeof resets === "string" ? resets : null });
-      void checkAuth();
       return;
     }
     if (code === "openai_not_connected" || code === "r2_not_connected") {
@@ -103,15 +146,6 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
     setFailure({ kind: "retry", code, message: ui.errors.failed });
   }
 
-  async function checkAuth() {
-    try {
-      const response = await fetch("/api/auth/config", { headers: { accept: "application/json" } });
-      if (response.ok) setAuthReady(Boolean((await response.json()).sign_in_ready));
-    } catch {
-      /* the sign-in line stays hidden */
-    }
-  }
-
   async function start(event: FormEvent) {
     event.preventDefault();
     if (state === "working") return;
@@ -125,6 +159,11 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
     setFailure(null);
     setResult(null);
     setShowOriginal(false);
+    if (renderReady.current === false) {
+      setFailure({ kind: "unconnected", code: renderBlocker.current || "openai_not_connected" });
+      setState("error");
+      return;
+    }
     setState("working");
     setStage(ui.tool.stagePreparing);
     setProgress(6);
@@ -235,13 +274,19 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
   }
 
   const working = state === "working";
+  const currentStyle = ROOM_STYLES.find((s) => s.id === style) ?? ROOM_STYLES[0];
   const resetsLabel =
     failure?.kind === "limit" && failure.resetsAt
       ? new Date(failure.resetsAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
       : null;
 
   return (
-    <div data-capability="room-redesign" data-operation="tool-spec" className="t-tool">
+    <div
+      data-capability="room-redesign"
+      data-operation="tool-spec"
+      data-tool-blocker={failure?.kind === "unconnected" ? failure.code : undefined}
+      className="t-tool"
+    >
       <ToolFrame
         id="tool"
         label={ui.tool.frameLabel}
@@ -290,26 +335,31 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
                 />
               </label>
             </div>
-            <fieldset className="t-chips" data-tool-input="style">
-              <legend className="t-legend">{ui.tool.styleLegend}</legend>
-              {ROOM_STYLES.map((s) => (
-                <label key={s.id} className="t-chip" data-checked={style === s.id ? "" : undefined}>
-                  <input
-                    type="radio"
-                    name="style"
-                    value={s.id}
-                    checked={style === s.id}
-                    onChange={() => setStyle(s.id)}
-                  />
-                  <span className="t-chip-swatch" aria-hidden="true">
-                    <i style={{ background: s.wall }} />
-                    <i style={{ background: s.wood }} />
-                    <i style={{ background: s.textile }} />
-                  </span>
-                  <span className="t-chip-label">{s.label}</span>
-                </label>
-              ))}
-            </fieldset>
+            <div className="t-style">
+              <label className="t-style-label" htmlFor="room-style">
+                {ui.tool.styleLegend}
+              </label>
+              <span className="t-style-selectwrap">
+                <select
+                  id="room-style"
+                  className="t-style-select"
+                  data-tool-input="style"
+                  value={style}
+                  onChange={(event) => setStyle(event.target.value)}
+                >
+                  {ROOM_STYLES.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.label}
+                    </option>
+                  ))}
+                </select>
+              </span>
+              <span className="t-style-swatch" aria-hidden="true">
+                <i style={{ background: currentStyle.wall }} />
+                <i style={{ background: currentStyle.wood }} />
+                <i style={{ background: currentStyle.textile }} />
+              </span>
+            </div>
             <PrimaryAction
               type="submit"
               data-jtbd-action="generate-render"
@@ -354,11 +404,6 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
                         ? ui.limits.dailyBody.replace("{time}", resetsLabel)
                         : ui.limits.dailyBodyNoTime}
                     </p>
-                    {authReady ? (
-                      <a className="ss-secondary" href="/api/auth/google/start?returnTo=%2F" data-shipsite-google-login="true">
-                        {ui.limits.signIn}
-                      </a>
-                    ) : null}
                   </>
                 ) : failure.kind === "monthly" ? (
                   <>
@@ -370,6 +415,20 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
                 )}
               </div>
             ) : null}
+            <div className="t-example">
+              <button
+                type="button"
+                className="ss-secondary"
+                data-shipsite-example
+                onClick={loadExample}
+                disabled={exampleBusy}
+              >
+                {exampleBusy ? ui.tool.exampleLoading : ui.tool.exampleButton}
+              </button>
+              <span className="t-example-credit" data-shipsite-example-credit>
+                {ui.tool.exampleCredit}
+              </span>
+            </div>
           </form>
         }
         result={

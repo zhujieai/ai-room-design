@@ -1,6 +1,7 @@
 import type { NativeRouteProps } from "./registry";
 import { HeroTool, Section, Closing, Faq, Cards, Points, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import RoomTool from "@/components/site/RoomTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { styleById } from "@/lib/room-styles";
@@ -41,7 +42,7 @@ export default function HomePage({ content }: NativeRouteProps) {
   const primaryCta = content.ctas?.[0];
   return (
     <>
-      <SiteHeader active="/" />
+      <SiteHeader active="/" config={siteConfig} />
       <main>
         <HeroTool id="tool" title={content.h1} intro={content.heroText}>
           <RoomTool ui={ui} />
@@ -101,7 +102,7 @@ export default function HomePage({ content }: NativeRouteProps) {
           );
         })}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

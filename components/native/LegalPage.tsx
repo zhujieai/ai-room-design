@@ -1,6 +1,7 @@
 import type { NativeRouteProps } from "./registry";
 import { Section, Points, Faq, inline, type FaqEntry } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 // The legal pages are documents, not compositions: the policy's own headings,
@@ -18,8 +19,9 @@ function LegalDoc({ content, active }: NativeRouteProps & { active?: string }) {
   }));
   return (
     <>
-      <SiteHeader active={active} />
+      <SiteHeader active={active} config={siteConfig} />
       <main id="main">
+        <article>
         <Section id="doc-top" level={1} title={content.h1} lead={content.heroText}>
           {primaryCta ? (
             <p className="doc-ctas">
@@ -67,8 +69,9 @@ function LegalDoc({ content, active }: NativeRouteProps & { active?: string }) {
             <Faq items={faq} />
           </Section>
         ) : null}
+        </article>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

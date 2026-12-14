@@ -134,16 +134,35 @@ async function driveTool(page, ui, results, opts = {}) {
     detail: `label "${readyLabel}"`,
   });
 
-  // Style chips are real radios: pick a non-default style.
-  const chips = page.locator('[data-capability="room-redesign"] fieldset[data-tool-input="style"] label');
-  const chipCount = await chips.count();
-  await chips.nth(3).click();
-  const checked = await chips.nth(3).locator("input").isChecked();
+  // The style control is a native select: pick a non-default style.
+  const styleSelect = page.locator('[data-capability="room-redesign"] select[data-tool-input="style"]');
+  const optionCount = await styleSelect.locator("option").count();
+  await styleSelect.selectOption({ index: 3 });
+  const picked = await styleSelect.inputValue();
   results.push({
-    name: "style chip picks a style",
-    ok: chipCount === 12 && checked,
-    detail: `${chipCount} chips, chip 4 checked=${checked}`,
+    name: "style select picks a style",
+    ok: optionCount === 12 && picked.length > 0,
+    detail: `${optionCount} options, now "${picked}"`,
   });
+
+  // The tool's own example: a real, credited photo the page fetches and loads.
+  const example = page.locator('[data-capability="room-redesign"] [data-shipsite-example]');
+  await example.click();
+  await page.waitForSelector('[data-capability="room-redesign"] img.t-upload-thumb', { timeout: 8000 });
+  const exampleCredit = await page
+    .locator('[data-capability="room-redesign"] [data-shipsite-example-credit]')
+    .textContent()
+    .catch(() => "");
+  const exampleReady = await action.getAttribute("aria-disabled");
+  results.push({
+    name: "example loads a real photo, primary stays ready",
+    ok: exampleReady !== "true" && /CC0|Commons/i.test(exampleCredit || ""),
+    detail: `ready=${exampleReady !== "true"}; credit "${(exampleCredit || "").trim().slice(0, 56)}"`,
+  });
+
+  // The rest of the loop runs on the visitor's own real photo again.
+  await page.setInputFiles('[data-capability="room-redesign"] input[type="file"]', photo);
+  await page.waitForSelector('[data-capability="room-redesign"] img.t-upload-thumb', { timeout: 5000 });
 
   if (short) {
     // Short-input pass (WebKit): one press is enough to prove the path wires up.
@@ -274,10 +293,10 @@ async function checkContact(page, results) {
   await email.fill("verify-live@example.com");
   await message.fill("Automated check: the contact form stores this message. Please ignore.");
   await page.locator('form[data-shipsite-contact] button[type="submit"]').click();
-  const status = page
+  const status = (await page
     .locator("form[data-shipsite-contact] [data-shipsite-status]")
     .textContent({ timeout: 10000 })
-    .catch(() => "");
+    .catch(() => "")) || "";
   results.push({
     name: "contact form answers in its status line",
     ok: Boolean(status && status.trim().length > 3),

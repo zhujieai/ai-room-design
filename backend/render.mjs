@@ -165,12 +165,34 @@ export async function handleRenderStatus(request, env, id) {
 }
 
 export async function handleUsage(request, env) {
-  if (!env.DB) return json({ anonymous_daily_remaining: 1, signed_in_monthly_remaining: null, tier: "free" });
+  // Whether the render path is connected: the model key and the photo store.
+  // The tool reads this before an upload so an unconnected site says so at
+  // once (data-tool-blocker) instead of failing after the wait.
+  const renderBlocker = !(env.OPENAI_API_KEY || env.LLM_API_KEY)
+    ? "openai_not_connected"
+    : !env.PHOTOS
+      ? "r2_not_connected"
+      : "";
+  if (!env.DB) {
+    return json({
+      anonymous_daily_remaining: 1,
+      signed_in_monthly_remaining: null,
+      tier: "free",
+      render_ready: renderBlocker === "",
+      render_blocker: renderBlocker || null,
+    });
+  }
   const aid = currentVisitor(request);
   const used = aid ? await usageCount(env.DB, aid, dayPeriod()) : 0;
   const remaining = Math.max(0, 1 - used);
   return json(
-    { anonymous_daily_remaining: remaining, signed_in_monthly_remaining: null, tier: "free" },
+    {
+      anonymous_daily_remaining: remaining,
+      signed_in_monthly_remaining: null,
+      tier: "free",
+      render_ready: renderBlocker === "",
+      render_blocker: renderBlocker || null,
+    },
     200,
     allowanceHeaders(remaining, 1, "day", "anonymous")
   );

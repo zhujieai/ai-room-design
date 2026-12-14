@@ -1,84 +1,76 @@
+"use client";
+
 // The site's own chrome: the header row (the paint-chip brand, the config's
-// nav links with aria-current, the account area at the right end, one drawer
-// on a phone) and the footer's link columns with the small print. Composed on
-// the layout kit's Header/Footer/Brand parts; every word a visitor reads here
-// comes from lib/ui-strings.ts, every link from lib/site-config.json. The
-// active page's path arrives as a prop from the page, so this stays a server
-// component.
+// nav links with aria-current, one main action) and the footer (the config's
+// link groups, the small print). The header reads the live path with
+// usePathname, so this file is a client component; pages hand it `config`,
+// so it never imports lib/site-config itself. While the site launches free
+// first there is no account area here — sign-in returns with the accounts.
+
+import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "@/components/Layout";
-import { AccountArea } from "@/components/AccountArea";
 import { uiStringsFor } from "@/lib/ui-strings";
-import siteConfig from "@/lib/site-config.json";
+import type { SiteConfig } from "@/lib/site-config";
 
-type RawLink = { label?: string; title?: string; href?: string };
-type RawGroup = { label?: string; title?: string; links?: RawLink[] };
+/** "/pricing/" and "/pricing" are one page. */
+const norm = (path: string) => (path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path);
 
-type SiteConfigShape = {
-  brandName?: string;
-  brandLogo?: string | null;
-  nav?: RawLink[];
-  navGroups?: RawGroup[];
-  footerGroups?: RawGroup[];
-  footerNote?: string | null;
-};
-
-const config = siteConfig as unknown as SiteConfigShape;
-
-const brandName = config.brandName ?? "AI Room Design";
-const labelOf = (link: RawLink) => link.label ?? link.title ?? "";
-const hrefOf = (link: RawLink) => link.href ?? "/";
-const groupLabel = (group: RawGroup | undefined, fallback: string) =>
-  group?.label ?? group?.title ?? fallback;
-
-function navLink(item: RawLink, active?: string) {
-  return (
-    <a key={hrefOf(item)} href={hrefOf(item)} aria-current={active === hrefOf(item) ? "page" : undefined}>
-      {labelOf(item)}
+export function SiteHeader({ active, config, currentPath }: { active?: string; config: SiteConfig; currentPath?: string }) {
+  const ui = uiStringsFor();
+  const pathname = usePathname();
+  const here = norm(currentPath ?? pathname ?? active ?? "/");
+  const navLink = (item: { label: string; href: string }) => (
+    <a key={item.href} href={item.href} aria-current={here === norm(item.href) ? "page" : undefined}>
+      {item.label}
     </a>
   );
-}
-
-export function SiteHeader({ active }: { active?: string }) {
-  const ui = uiStringsFor();
-  const firstGroup = config.navGroups?.[0];
-  const group = firstGroup
-    ? { label: groupLabel(firstGroup, ui.footer.explore), links: (firstGroup.links ?? []).map((item) => navLink(item, active)) }
-    : undefined;
+  const group = config.navGroups?.[0];
   return (
     <>
       <a className="t-skip" href="#main">{ui.skip}</a>
       <Header
         brand={
           <Brand
-            name={brandName}
+            name={config.brandName}
             href="/"
             logo={<img src={config.brandLogo ?? "/brand/logo.svg"} alt="" width={28} height={28} />}
           />
         }
-        links={config.nav?.map((item) => navLink(item, active))}
-        group={group}
-        actions={<AccountArea />}
+        links={(config.nav ?? []).map(navLink)}
+        group={group ? { label: group.label, links: group.items.map(navLink) } : undefined}
+        actions={
+          <a className="ss-primary ss-header-cta" href={here === "/" ? "#tool" : "/"}>
+            {ui.header.navRedesign}
+          </a>
+        }
         menuLabel={ui.header.openMenu}
       />
     </>
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ config }: { config: SiteConfig }) {
   const ui = uiStringsFor();
   return (
     <Footer
       smallprint={
         <>
-          {config.footerNote ? <span className="ftr-note">{config.footerNote}</span> : null}
-          <span>© {new Date().getFullYear()} {brandName}</span>
+          <span className="ftr-note">{ui.footer.tagline}</span>
+          {config.footerNote ? <span>{config.footerNote}</span> : null}
+          <span>© {new Date().getFullYear()} {config.brandName}</span>
         </>
       }
     >
       {(config.footerGroups ?? []).map((group) => (
-        <div className="ftr-col" key={groupLabel(group, "links")}>
-          <p className="ftr-title">{groupLabel(group, ui.footer.explore)}</p>
-          <ul className="ftr-list">{(group.links ?? []).map((item) => navLink(item))}</ul>
+        <div className="ftr-col" key={group.title}>
+          <p className="ftr-title">{group.title}</p>
+          <ul className="ftr-list">
+            {group.links.map((item) => (
+              <li key={item.href}>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
         </div>
       ))}
     </Footer>

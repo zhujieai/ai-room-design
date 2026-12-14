@@ -7,39 +7,7 @@
     {
       "label": "Start free",
       "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Get Pro",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-annual",
-      "provider": "stripe"
+      "primary": true
     }
   ],
   "sections": [
@@ -50,23 +18,23 @@
       "items": [
         {
           "title": "Free",
-          "body": "For a first look at your own room. 1 render a day without signing in, or 30 renders a month once you sign in. Standard-resolution downloads, 12 popular interior styles."
+          "body": "For a first look at your own room. 1 render a day without signing in, or 30 renders a month once you sign in with Google. Standard-resolution downloads. 12 interior styles."
         },
         {
           "title": "Pro — $5 for your first month — new customers only",
-          "body": "$5 first month, then $9/mo (regular $9). 90 renders a month, your renders jump the queue — most come back in under a minute — high-resolution downloads, commercial use, every style. For homeowners and renters comparing styles through a renovation decision."
+          "body": "$5 for your first month, then $9 a month. Everything in Free, at 90 renders a month. Priority queue — paid renders run ahead of free ones. Commercial use of your renders. For homeowners and renters comparing styles through a renovation decision."
         },
         {
           "title": "Pro yearly",
-          "body": "$7.50/mo, save 17%, billed $90 yearly. The same entitlements as Pro monthly: 80 renders a month, priority queue, high-resolution downloads, commercial use. For anyone using it across a whole renovation period."
+          "body": "$7.50 a month, billed as $90 a year. The yearly way to run Pro: the same 90 renders a month, priority queue and commercial use, one payment covering the whole renovation period."
         },
         {
           "title": "Studio",
-          "body": "$19/mo. The sharpest, most detailed renders we can make of your room: 120 HD renders every month, everything in Pro including commercial use. For results you hand to contractors or use in a listing."
+          "body": "$19 a month. The sharpest, most detailed renders the tool makes of your room: 120 renders a month with high-resolution downloads. Everything in Pro, including commercial use. For results you hand to contractors or use in a listing."
         },
         {
           "title": "Studio yearly",
-          "body": "$15.83/mo, save 17%, billed $190 yearly. The same entitlements as Studio monthly: 110 HD renders a month. For long projects that need the highest detail throughout."
+          "body": "$15.83 a month, billed as $190 a year. The yearly way to run Studio: the same 120 renders a month with high-resolution downloads, one payment covering the whole project."
         }
       ]
     },
@@ -87,8 +55,8 @@
             "cells": [
               "Renders",
               "1 a day without sign-in; 30 a month signed in",
-              "90 a month (80 on yearly)",
-              "120 a month (110 on yearly)"
+              "90 a month",
+              "120 a month"
             ],
             "status": "working",
             "observedAt": "2026-12-15"
@@ -139,7 +107,7 @@
     {
       "id": "trust",
       "title": "Good to know",
-      "body": "Secure checkout via Stripe. Cancel anytime."
+      "body": "Plans are not open for sale yet: nothing on this page takes a payment today, and the tool itself is free to use. The prices above are what checkout will charge once payments are connected. When sales open, you can cancel anytime, and refunds follow the refund policy."
     },
     {
       "id": "faq",
@@ -162,7 +130,7 @@
     },
     {
       "question": "Am I charged tax on top?",
-      "answer": "The hosted checkout shows any tax that applies before you confirm the payment, so the amount you see there is what you pay."
+      "answer": "When sales open, the hosted checkout will show any tax that applies before you confirm the payment — the amount you see there is what you pay."
     },
     {
       "question": "Who is the first-month $5 for?",
@@ -199,7 +167,7 @@
             "name": "Pro yearly",
             "price": "90",
             "priceCurrency": "USD",
-            "description": "$90 a year, 80 renders a month"
+            "description": "$90 a year, 90 renders a month"
           },
           {
             "@type": "Offer",
@@ -213,7 +181,7 @@
             "name": "Studio yearly",
             "price": "190",
             "priceCurrency": "USD",
-            "description": "$190 a year, 110 HD renders a month"
+            "description": "$190 a year, 120 renders a month"
           }
         ]
       },

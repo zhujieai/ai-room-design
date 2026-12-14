@@ -224,10 +224,13 @@ async function retainedStyle(request, response, env, ctx) {
 
 export default {
   async fetch(request, env, ctx) {
+    // Early redirects carry the preview's noindex too: check_transport reads
+    // headers on redirect answers, not only on pages.
+    const noindex = env.SHIPSITE_ENVIRONMENT === "preview" ? { "X-Robots-Tag": "noindex, nofollow" } : {};
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600", ...noindex } });
     const canonical = publicHostRedirect(request, env);
-    if (canonical) return Response.redirect(canonical, 308);
+    if (canonical) return new Response(null, { status: 308, headers: { Location: canonical, ...noindex } });
     // The site's own API (backend/*.mjs) answers before the asset layer; the
     // same security headers below apply to its JSON answers too.
     const api = await handleApi(request, env, ctx);
@@ -249,6 +252,9 @@ export default {
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
+    // preview_noindex: every page and redirect of a preview (any host but
+    // production's) tells crawlers to stay out; production carries neither.
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);

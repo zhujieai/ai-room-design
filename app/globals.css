@@ -222,53 +222,66 @@ label { font-weight: 700; }
   object-fit: cover;
 }
 
-/* The paint chips: one native radio each, its label styled as the chip. */
-.t-chips {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(106px, 1fr));
+/* The style select: a native select styled in the site's system, the picked
+   style's paint swatch beside it. */
+.t-style {
+  display: flex;
+  align-items: center;
   gap: 10px;
-  margin: 0;
-  padding: 0;
-  border: 0;
 }
-.t-chip {
-  position: relative;
+.t-style-label { font-weight: 700; font-size: 0.82rem; white-space: nowrap; }
+.t-style-selectwrap { position: relative; flex: 1; min-width: 0; display: block; }
+.t-style-selectwrap::after {
+  content: "";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.t-style-select {
+  appearance: none;
   display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 36px 8px 12px;
   background: var(--surface);
   border: 1.5px solid var(--chip-edge);
   border-radius: var(--radius-control);
-  padding: 6px 6px 4px;
-  cursor: pointer;
-  transition: border-color 150ms ease, transform 150ms ease;
-}
-.t-chip:hover { border-color: var(--ink); transform: translateY(-1px); }
-.t-chip:has(input:checked) {
-  border: 1.5px solid var(--ink);
-  transform: translateY(-2px);
-  box-shadow: 0 2px 0 var(--ink);
-}
-.t-chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-.t-chip input {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-.t-chip-swatch { display: block; height: 44px; border-radius: 4px; overflow: hidden; }
-.t-chip-swatch i { display: block; }
-.t-chip-swatch i:nth-child(1) { height: 40%; }
-.t-chip-swatch i:nth-child(2) { height: 30%; }
-.t-chip-swatch i:nth-child(3) { height: 30%; }
-.t-chip-label {
-  display: block;
-  font-weight: 700;
-  font-size: 0.78rem;
-  line-height: 1.25;
-  text-align: center;
-  padding: 6px 2px 2px;
+  font: inherit;
+  font-weight: 600;
   color: var(--ink);
+  cursor: pointer;
+  transition: border-color 150ms ease;
 }
+.t-style-select:hover { border-color: var(--ink); }
+.t-style-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.t-style-swatch {
+  display: block;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1.5px solid var(--chip-edge);
+}
+.t-style-swatch i { display: block; }
+.t-style-swatch i:nth-child(1) { height: 40%; }
+.t-style-swatch i:nth-child(2) { height: 30%; }
+.t-style-swatch i:nth-child(3) { height: 30%; }
+
+/* The tool's own example: one quiet control plus its photo credit. */
+.t-example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.t-example-credit { color: var(--text-muted); font-size: 0.82rem; line-height: 1.45; }
 
 /* The result frame: empty until a render exists; the image arrives. */
 .t-frame {
@@ -344,7 +357,7 @@ label { font-weight: 700; }
   border-radius: var(--radius);
   padding: var(--space-l);
 }
-.ss-plan[data-featured] { border: 2px solid var(--accent); }
+.ss-plan[data-featured] { border: 2px solid var(--accent); box-shadow: none; }
 .ss-plan-name { font-family: var(--font-body); font-weight: 800; font-size: 1.05rem; margin: 0; }
 .ss-plan-price { margin: 0; display: flex; align-items: baseline; gap: 6px; }
 .ss-plan-amount { font-family: var(--font-display); font-size: var(--step-3); line-height: 1; }
@@ -364,9 +377,10 @@ th { font-weight: 800; font-size: var(--step--1); }
 
 /* ── FAQ ──────────────────────────────────────────────────── */
 
-.ss-faq { display: flex; flex-direction: column; gap: 10px; }
+.ss-faq { display: flex; flex-direction: column; gap: 10px; border-block-start: none; }
 .ss-faq-item {
   background: var(--surface);
+  border: none;
   border-radius: var(--radius-control);
 }
 .ss-faq-item summary {
@@ -446,3 +460,38 @@ th { font-weight: 800; font-size: var(--step--1); }
   }
   .t-arrive { animation: none; }
 }
+
+/* ── Build-check fixes (2026-12) ──────────────────────────────────────────
+   Footer links stay readable on the viridian ground wherever the footer
+   renders links (the 404 page's kit markup carries no .ftr-* classes); the
+   header drawer is a floating menu capped to the viewport; reading sections
+   hang from the shared content edge instead of centring; no hairline under
+   the header or beside the page index; prose keeps a reading measure. */
+.ss-footer a { color: rgba(246, 242, 234, 0.92); }
+.ss-footer a:hover { color: #ffffff; }
+.ss-footer ul { list-style: none; margin: 0; padding: 0; }
+.ss-footer h1,
+.ss-footer h2,
+.ss-footer h3 {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: rgba(246, 242, 234, 0.75);
+  margin: 0 0 var(--space-xs);
+}
+.ss-header-row,
+.ss-header-actions { min-inline-size: 0; }
+.ss-header-menu { position: relative; }
+.ss-header-drawer {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 8px);
+  inline-size: max-content;
+  max-inline-size: min(15rem, calc(100vw - 24px));
+  z-index: 30;
+}
+.ss-section[data-reading]:not([data-brief]) > .ss-container { margin-inline: 0; }
+.ss-cards > * { row-gap: 12px; }
+.ss-header { border-block-end: none; }
+.ss-index-list { border-inline-start: none; }
+:where(main) :where(p) { max-inline-size: 75ch; }

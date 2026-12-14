@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { NativeRouteProps } from "./registry";
 import { Section, Plans, PlanCard, Faq, inline, type FaqEntry } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 // The pricing page's job: three plan cards side by side on one screen, the
@@ -124,7 +125,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader active="/pricing/" />
+      <SiteHeader active="/pricing/" config={siteConfig} />
       <main id="main">
         <Section id="pricing-top" level={1} title={content.h1} lead={content.heroText} />
         {content.sections.map((section) => {
@@ -181,7 +182,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
           );
         })}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

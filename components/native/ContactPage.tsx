@@ -1,6 +1,7 @@
 import type { NativeRouteProps } from "./registry";
 import { Section, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import ContactForm from "@/components/site/ContactForm";
 import { uiStringsFor } from "@/lib/ui-strings";
 
@@ -11,8 +12,9 @@ export default function ContactPage({ content }: NativeRouteProps) {
   const ui = uiStringsFor();
   return (
     <>
-      <SiteHeader active="/contact/" />
+      <SiteHeader active="/contact/" config={siteConfig} />
       <main id="main">
+        <article>
         <Section id="contact-top" level={1} title={content.h1} lead={content.heroText} />
         {content.sections.map((section) => {
           if (section.id === "what-to-write") {
@@ -44,8 +46,9 @@ export default function ContactPage({ content }: NativeRouteProps) {
             </Section>
           );
         })}
+        </article>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

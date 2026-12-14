@@ -35,6 +35,12 @@ const en = {
     resultAlt: "The same room redesigned in the {style} style",
     styleLegend: "Interior style",
     styleHint: "Pick one — you can render the same photo again in another style.",
+    exampleButton: "Try an example room",
+    exampleLoading: "Loading example…",
+    exampleCredit:
+      "Example photo: “Living Room with Pooja Niche Interior Design, Kolkata” by Estate Lookup Interiors, Wikimedia Commons, CC0.",
+    exampleUrl: "/samples/living-room-example.jpg",
+    exampleFile: "living-room-example.jpg",
     generate: "Generate render",
     generateWaiting: "Add a photo to start",
     working: "Generating your render…",
@@ -51,8 +57,8 @@ const en = {
   },
   limits: {
     dailyTitle: "That's today's free render",
-    dailyBody: "It resets at {time}. Sign in with Google for 30 renders a month — your first render today is still free.",
-    dailyBodyNoTime: "Sign in with Google for 30 renders a month — your first render today is still free.",
+    dailyBody: "It resets at {time}. Come back tomorrow for another free render.",
+    dailyBodyNoTime: "Your next free render is ready tomorrow.",
     monthlyTitle: "That's the month's 30 renders",
     monthlyBody: "Signed-in renders refill next month. Today's free render is still there too — sign out to use it.",
     signIn: "Sign in with Google",

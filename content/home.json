@@ -23,22 +23,22 @@
       "steps": [
         {
           "title": "Upload a photo",
-          "body": "Any room type works — a bedroom design you are weighing, a living room, a kitchen. Daylight photos with clear walls give the best result."
+          "body": "Press Choose photo or drop a file onto the panel — JPEG or PNG, up to 8 MB. Any room works: a bedroom you are weighing, a living room, a kitchen. Daylight photos with clear walls give the best result."
         },
         {
           "title": "Pick a style",
-          "body": "Choose from 12 popular interior styles. Prefer calm and uncluttered? The minimalist style is one click away, alongside scandinavian, industrial and more."
+          "body": "Twelve style chips sit under your photo, each drawn as three paint bands — wall, wood and textile. Pick one; you can render the same photo again in another style."
         },
         {
           "title": "Get your render",
-          "body": "The render keeps your room's walls, windows and layout and applies the new style to finishes, furniture and colours. An empty room comes back fully furnished, which works as virtual staging before you spend money."
+          "body": "Press Generate render and the working stages run in the panel — preparing your photo, redesigning the room, furnishing and lighting. Show original flips back to your photo for a side-by-side check, and Download render saves the result as a PNG."
         }
       ]
     },
     {
       "id": "styles",
       "title": "Styles you can try",
-      "body": "Every render uses the same 12-style set, so you can compare looks on your own room rather than on sample photos.",
+      "body": "Every render uses the same 12-style set: Minimalist, Scandinavian, Industrial, Japandi, Mid-century modern, Bohemian, Coastal, Farmhouse, Art deco, Wabi-sabi, Maximalist and Rustic. You compare the looks on your own room rather than on sample photos.",
       "items": [
         {
           "title": "Minimalist style",
@@ -62,13 +62,17 @@
     {
       "id": "try-it",
       "title": "See your room redesigned",
-      "body": "Upload a photo, pick a style, and the render is on its way — free."
+      "body": "Upload a photo, pick a style, and press Generate render — your first render is free and needs no sign-up."
     }
   ],
   "faq": [
     {
       "question": "Is my first render really free?",
       "answer": "Yes. Without an account you get 1 render a day, and after signing in with Google you get 30 renders a month. If you need more, Pro costs $9 a month for 90 renders. See the [pricing page](/pricing/) for every plan."
+    },
+    {
+      "question": "What kind of photo works best?",
+      "answer": "A daylight photo of the room with the walls clearly visible — straight from your phone or camera. The file can be a JPEG or a PNG, up to 8 MB."
     },
     {
       "question": "Will the render keep my room's shape?",
