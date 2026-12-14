@@ -1,28 +1,25 @@
 {
-  "title": "Cookie Policy – AI Room Design",
-  "description": "This site sets no advertising or tracking cookies — only what sign-in and checkout need.",
+  "title": "Cookie Policy — AI Room Design",
+  "description": "Cookie Policy for AI Room Design: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "What this site stores in your browser, and why.",
+  "heroText": "This page states the cookie policy for AI Room Design. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies-we-set",
-      "title": "Cookies we set",
-      "body": "Only the cookies that sign-in and checkout need to work. There are no advertising or tracking cookies, so there is no consent banner to click through."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "withdrawing",
-      "title": "Withdrawing consent",
-      "body": "Because nothing non-essential is set, you can withdraw consent by clearing this site's cookies in your browser. What remains in your account is described in the [privacy policy](/privacy/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie Policy – AI Room Design",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Room Design"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-14"
   }
 }

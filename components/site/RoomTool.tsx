@@ -1,0 +1,407 @@
+"use client";
+
+// The room redesign tool. One loop on this page: choose a photo, pick one of
+// the twelve styles, generate. POST /api/render meters the free lane and
+// queues the render; GET /api/render/:id is polled until it is done; /files/
+// streams the result and the original. Words come from lib/ui-strings.ts as
+// props; the style chips' paint data from lib/room-styles.ts. The outer div
+// carries data-capability + data-operation; the kit's ToolFrame inside
+// carries data-state, and SiteEvents reports the run's steps from it.
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { PrimaryAction, ToolFrame } from "@/components/Layout";
+import { ROOM_STYLES } from "@/lib/room-styles";
+import type { UiStrings } from "@/lib/ui-strings";
+
+type RunState = "idle" | "working" | "success" | "error";
+type Failure =
+  | { kind: "input"; code: string; message: string }
+  | { kind: "limit"; code: "login_required"; resetsAt: string | null }
+  | { kind: "monthly"; code: "quota_exceeded" }
+  | { kind: "unconnected"; code: string }
+  | { kind: "busy"; code: string; message: string }
+  | { kind: "retry"; code: string; message: string };
+
+const MAX_BYTES = 8 * 1024 * 1024;
+
+export default function RoomTool({ ui }: { ui: UiStrings }) {
+  const [photo, setPhoto] = useState<{ file: File; url: string } | null>(null);
+  const [style, setStyle] = useState("Scandinavian");
+  const [state, setState] = useState<RunState>("idle");
+  const [stage, setStage] = useState("");
+  const [progress, setProgress] = useState(0);
+  const [failure, setFailure] = useState<Failure | null>(null);
+  const [result, setResult] = useState<{ renderUrl: string; originalUrl: string } | null>(null);
+  const [showOriginal, setShowOriginal] = useState(false);
+  const [usedToday, setUsedToday] = useState(false);
+  const [authReady, setAuthReady] = useState(false);
+  const [dragOver, setDragOver] = useState(false);
+
+  const fileInput = useRef<HTMLInputElement | null>(null);
+  const timers = useRef<number[]>([]);
+  const runId = useRef(0);
+
+  const clearTimers = useCallback(() => {
+    timers.current.forEach((t) => window.clearTimeout(t));
+    timers.current = [];
+  }, []);
+
+  useEffect(
+    () => () => {
+      runId.current += 1;
+      clearTimers();
+    },
+    [clearTimers],
+  );
+
+  function pickPhoto(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    setFailure(null);
+    if (!file) return;
+    if (file.type !== "image/jpeg" && file.type !== "image/png") {
+      setFailure({ kind: "input", code: "unsupported_type", message: ui.errors.badType });
+      event.target.value = "";
+      return;
+    }
+    if (file.size > MAX_BYTES) {
+      setFailure({ kind: "input", code: "file_too_large", message: ui.errors.tooLarge });
+      event.target.value = "";
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    setPhoto((prev) => {
+      if (prev) URL.revokeObjectURL(prev.url);
+      return { file, url };
+    });
+    setResult(null);
+    setShowOriginal(false);
+    setUsedToday(false);
+    setState("idle");
+  }
+
+  async function handleFailure(response: Response) {
+    const body = (await response.json().catch(() => null)) as any;
+    const code = String(body?.error || `http_${response.status}`);
+    const plan = response.headers.get("x-allowance-plan") || "";
+    if (code === "login_required") {
+      const resets = body?.allowance?.resets_at;
+      setFailure({ kind: "limit", code: "login_required", resetsAt: typeof resets === "string" ? resets : null });
+      void checkAuth();
+      return;
+    }
+    if (code === "openai_not_connected" || code === "r2_not_connected") {
+      setFailure({ kind: "unconnected", code });
+      return;
+    }
+    if (code === "file_too_large") { setFailure({ kind: "input", code, message: ui.errors.tooLarge }); return; }
+    if (code === "unsupported_type") { setFailure({ kind: "input", code, message: ui.errors.badType }); return; }
+    if (code === "quota_exceeded" && plan === "free") { setFailure({ kind: "monthly", code }); return; }
+    if (code === "rate_limited") { setFailure({ kind: "retry", code, message: ui.errors.rateLimited }); return; }
+    if (code === "site_daily_cap" || code === "quota_unavailable") {
+      setFailure({ kind: "busy", code, message: ui.errors.siteBusy });
+      return;
+    }
+    setFailure({ kind: "retry", code, message: ui.errors.failed });
+  }
+
+  async function checkAuth() {
+    try {
+      const response = await fetch("/api/auth/config", { headers: { accept: "application/json" } });
+      if (response.ok) setAuthReady(Boolean((await response.json()).sign_in_ready));
+    } catch {
+      /* the sign-in line stays hidden */
+    }
+  }
+
+  async function start(event: FormEvent) {
+    event.preventDefault();
+    if (state === "working") return;
+    if (!photo) {
+      fileInput.current?.focus();
+      return;
+    }
+    runId.current += 1;
+    const run = runId.current;
+    clearTimers();
+    setFailure(null);
+    setResult(null);
+    setShowOriginal(false);
+    setState("working");
+    setStage(ui.tool.stagePreparing);
+    setProgress(6);
+    const body = new FormData();
+    body.append("photo", photo.file);
+    body.append("style", style);
+    let renderId: string | null = null;
+    try {
+      const response = await fetch("/api/render", { method: "POST", body });
+      if (response.ok) {
+        const data = (await response.json()) as any;
+        renderId = typeof data.render_id === "string" ? data.render_id : null;
+        const remaining = Number(response.headers.get("x-allowance-remaining"));
+        if (Number.isFinite(remaining)) setUsedToday(remaining <= 0);
+      } else {
+        await handleFailure(response);
+        if (run === runId.current) setState("error");
+        return;
+      }
+    } catch {
+      setFailure({ kind: "retry", code: "network", message: ui.errors.network });
+      if (run === runId.current) setState("error");
+      return;
+    }
+    if (!renderId) {
+      setFailure({ kind: "retry", code: "no_render_id", message: ui.errors.failed });
+      if (run === runId.current) setState("error");
+      return;
+    }
+    const startedAt = Date.now();
+    const poll = async () => {
+      if (run !== runId.current) return;
+      try {
+        const response = await fetch(`/api/render/${renderId}`, { headers: { accept: "application/json" } });
+        if (run !== runId.current) return;
+        if (response.ok) {
+          const data = (await response.json()) as any;
+          const status = String(data.status || "");
+          if (status === "done") {
+            const renderUrl = typeof data.result_url === "string" ? data.result_url : `/files/${renderId}/render.png`;
+            const originalUrl = typeof data.original_url === "string" ? data.original_url : `/files/${renderId}/orig.jpg`;
+            setProgress(100);
+            const renderImg = new Image();
+            const originalImg = new Image();
+            renderImg.src = renderUrl;
+            originalImg.src = originalUrl;
+            await Promise.allSettled([renderImg.decode(), originalImg.decode()]);
+            if (run !== runId.current) return;
+            setResult({ renderUrl, originalUrl });
+            setState("success");
+            return;
+          }
+          if (status === "failed") {
+            setFailure({ kind: "retry", code: "generation_failed", message: ui.errors.failed });
+            setState("error");
+            return;
+          }
+          const elapsed = (Date.now() - startedAt) / 1000;
+          setStage(elapsed < 5 ? ui.tool.stagePreparing : elapsed < 15 ? ui.tool.stageRendering : ui.tool.stageFinishing);
+          setProgress(Math.min(92, 12 + elapsed * 1.3));
+          timers.current.push(window.setTimeout(poll, 2500));
+          return;
+        }
+        await handleFailure(response);
+        if (run === runId.current) setState("error");
+        return;
+      } catch {
+        if (run !== runId.current) return;
+        const elapsed = (Date.now() - startedAt) / 1000;
+        setStage(elapsed < 5 ? ui.tool.stagePreparing : elapsed < 15 ? ui.tool.stageRendering : ui.tool.stageFinishing);
+        setProgress(Math.min(92, 12 + elapsed * 1.3));
+        timers.current.push(window.setTimeout(poll, 2500));
+      }
+    };
+    timers.current.push(window.setTimeout(poll, 1800));
+  }
+
+  function reset() {
+    runId.current += 1;
+    clearTimers();
+    if (photo) URL.revokeObjectURL(photo.url);
+    setPhoto(null);
+    setResult(null);
+    setFailure(null);
+    setShowOriginal(false);
+    setUsedToday(false);
+    setState("idle");
+    setProgress(0);
+    setStage("");
+    if (fileInput.current) fileInput.current.value = "";
+  }
+
+  async function downloadRender() {
+    if (!result) return;
+    try {
+      const response = await fetch(result.renderUrl);
+      const blob = await response.blob();
+      const anchor = document.createElement("a");
+      anchor.href = URL.createObjectURL(blob);
+      anchor.download = `room-${style.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(anchor.href), 4000);
+    } catch {
+      /* the frame still shows the render */
+    }
+  }
+
+  const working = state === "working";
+  const resetsLabel =
+    failure?.kind === "limit" && failure.resetsAt
+      ? new Date(failure.resetsAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
+      : null;
+
+  return (
+    <div data-capability="room-redesign" data-operation="tool-spec" className="t-tool">
+      <ToolFrame
+        id="tool"
+        label={ui.tool.frameLabel}
+        state={state}
+        error={state === "error" ? failure?.code ?? "unknown" : undefined}
+        input={
+          <form className="t-input" onSubmit={start}>
+            <div
+              className="ss-drop t-upload"
+              data-over={dragOver ? "" : undefined}
+              onDragOver={(event) => {
+                event.preventDefault();
+                setDragOver(true);
+              }}
+              onDragLeave={() => setDragOver(false)}
+              onDrop={(event) => {
+                event.preventDefault();
+                setDragOver(false);
+                const file = event.dataTransfer.files?.[0];
+                if (file && fileInput.current) {
+                  const transfer = new DataTransfer();
+                  transfer.items.add(file);
+                  fileInput.current.files = transfer.files;
+                  fileInput.current.dispatchEvent(new Event("change", { bubbles: true }));
+                }
+              }}
+            >
+              {photo ? (
+                <img className="t-upload-thumb" src={photo.url} alt={ui.tool.photoAlt} />
+              ) : (
+                <>
+                  <strong className="t-drop-title">{ui.tool.dropTitle}</strong>
+                  <span className="t-note">{ui.tool.photoHint}</span>
+                </>
+              )}
+              <label className="ss-file ss-secondary">
+                {photo ? ui.tool.chooseAnother : ui.tool.choosePhoto}
+                <input
+                  ref={fileInput}
+                  data-tool-input="photo"
+                  className="t-file"
+                  type="file"
+                  name="photo"
+                  accept="image/jpeg,image/png"
+                  onChange={pickPhoto}
+                />
+              </label>
+            </div>
+            <fieldset className="t-chips" data-tool-input="style">
+              <legend className="t-legend">{ui.tool.styleLegend}</legend>
+              {ROOM_STYLES.map((s) => (
+                <label key={s.id} className="t-chip" data-checked={style === s.id ? "" : undefined}>
+                  <input
+                    type="radio"
+                    name="style"
+                    value={s.id}
+                    checked={style === s.id}
+                    onChange={() => setStyle(s.id)}
+                  />
+                  <span className="t-chip-swatch" aria-hidden="true">
+                    <i style={{ background: s.wall }} />
+                    <i style={{ background: s.wood }} />
+                    <i style={{ background: s.textile }} />
+                  </span>
+                  <span className="t-chip-label">{s.label}</span>
+                </label>
+              ))}
+            </fieldset>
+            <PrimaryAction
+              type="submit"
+              data-jtbd-action="generate-render"
+              aria-disabled={!photo && !working ? true : undefined}
+              disabled={working}
+              hint={photo ? undefined : ui.tool.generateWaiting}
+            >
+              {working ? ui.tool.working : ui.tool.generate}
+            </PrimaryAction>
+            {working ? (
+              <div className="t-waiting" role="status">
+                <p className="t-stage">{stage}</p>
+                <div
+                  className="t-progress"
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.round(progress)}
+                  aria-label={ui.tool.working}
+                >
+                  <span style={{ width: `${progress}%` }} />
+                </div>
+              </div>
+            ) : null}
+            {failure ? (
+              <div
+                className="t-msg"
+                data-kind={failure.kind === "input" ? "error" : "info"}
+                role={failure.kind === "input" ? "alert" : "status"}
+                data-task-reason={failure.code}
+              >
+                {failure.kind === "unconnected" ? (
+                  <>
+                    <p className="t-msg-title">{ui.errors.notConnectedTitle}</p>
+                    <p>{ui.errors.notConnectedBody}</p>
+                  </>
+                ) : failure.kind === "limit" ? (
+                  <>
+                    <p className="t-msg-title">{ui.limits.dailyTitle}</p>
+                    <p>
+                      {resetsLabel
+                        ? ui.limits.dailyBody.replace("{time}", resetsLabel)
+                        : ui.limits.dailyBodyNoTime}
+                    </p>
+                    {authReady ? (
+                      <a className="ss-secondary" href="/api/auth/google/start?returnTo=%2F" data-shipsite-google-login="true">
+                        {ui.limits.signIn}
+                      </a>
+                    ) : null}
+                  </>
+                ) : failure.kind === "monthly" ? (
+                  <>
+                    <p className="t-msg-title">{ui.limits.monthlyTitle}</p>
+                    <p>{ui.limits.monthlyBody}</p>
+                  </>
+                ) : (
+                  <p>{failure.message}</p>
+                )}
+              </div>
+            ) : null}
+          </form>
+        }
+        result={
+          result ? (
+            <div className="t-result" data-tool-output="">
+              <figure className="t-figure">
+                <div className="t-frame">
+                  <img
+                    key={showOriginal ? "original" : "render"}
+                    className="t-arrive"
+                    src={showOriginal ? result.originalUrl : result.renderUrl}
+                    alt={ui.tool.resultAlt.replace("{style}", style)}
+                  />
+                </div>
+                <figcaption className="t-note">{ui.tool.resultCaption}</figcaption>
+              </figure>
+              <div className="t-result-actions">
+                <button type="button" className="ss-secondary" aria-pressed={showOriginal} onClick={() => setShowOriginal((v) => !v)}>
+                  {showOriginal ? ui.tool.showRender : ui.tool.showOriginal}
+                </button>
+                <button type="button" className="ss-primary" data-tool-download="png" onClick={downloadRender}>
+                  {ui.tool.download}
+                </button>
+                <button type="button" className="t-quiet" onClick={reset}>
+                  {ui.tool.startOver}
+                </button>
+              </div>
+              {usedToday ? <p className="t-note">{ui.tool.allowanceUsed}</p> : null}
+            </div>
+          ) : null
+        }
+      />
+    </div>
+  );
+}

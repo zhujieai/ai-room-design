@@ -19,6 +19,9 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { handleApi } from "./backend/router.mjs";
+import { handleScheduled } from "./backend/render.mjs";
+
 const cspManifestCache = new WeakMap();
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -87,6 +90,29 @@ function loadCspManifest(env, requestUrl) {
   }
   return cached;
 }
+
+// The site's API surface, from the backend contract's api_routes. Every
+// route below is answered by handleApi (backend/router.mjs -> backend/*.mjs)
+// before the asset layer; this list is the readable map of what the Worker
+// serves, kept beside the fetch() that dispatches it.
+export const API_ROUTES = [
+  "POST /api/render",          // render job: start a redesign (LLM image model)
+  "GET /api/render/:id",       // render job status / result
+  "GET /api/usage",            // this month's free renders + plan
+  "GET /api/pay/checkout",     // start checkout for a tier
+  "GET /api/pay/return",       // back from the provider's hosted checkout
+  "POST /api/pay/webhook",     // verified purchase / refund events
+  "GET /api/pay/plan",         // the pricing contract (tiers, offers)
+  "GET /api/pay/portal",       // billing portal for an active subscriber
+  "GET /api/pay/status",       // keys bound? live or test mode?
+  "GET /api/auth/config",      // is Google sign-in configured?
+  "GET /api/auth/google/start",   // OAuth start
+  "GET /api/auth/google/callback", // OAuth callback -> session
+  "GET /api/auth/me",          // current session
+  "POST /api/auth/logout",     // end session
+  "POST /api/_site/contact",   // contact form storage (D1)
+  "POST /api/_site/events",    // Shipsite event kit
+];
 
 // Request pathname -> manifest route key. Must stay behavior-identical to
 // routeKeyForDistPath in scripts/generate-csp-manifest.mjs.
@@ -202,7 +228,10 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
-    const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
+    // The site's own API (backend/*.mjs) answers before the asset layer; the
+    // same security headers below apply to its JSON answers too.
+    const api = await handleApi(request, env, ctx);
+    const response = api ?? (await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx));
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
@@ -245,5 +274,10 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+  },
+
+  // Hourly cron: purge stored photos and renders after 24h (backend contract).
+  async scheduled(controller, env) {
+    await handleScheduled(env);
   },
 };

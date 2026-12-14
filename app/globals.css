@@ -1,45 +1,448 @@
-@import "tailwindcss";
-@import "./frame-theme.css";
+/* ============================================================
+   AI Room Design — the site's own look (design-direction.md):
+   Paint-chip Workbench. Warm plaster ground, ink outlines, deep
+   viridian green as the single accent, ochre as the second voice;
+   Karla for text, DM Serif Display for headings. Loaded after
+   app/frame.css, so every rule here wins on the look; the kit's
+   geometry (the lines grid, spacing and type scale) stays intact.
+   ============================================================ */
 
-/* This site's stylesheet. It is the site's own file: its engineer writes the
-   look here (the :root colour, font, radius and motion values, the base
-   styles, anything else). The geometry is the platform's: app/frame.css
-   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
-   page's lines, the spacing and type scale and the control sizes, and the
-   line above adds its names beside Tailwind's own (p-group, gap-related,
-   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
-   radius utilities after the site's CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …); a variable the site does not
-   define paints nothing. Rename, extend or delete it as the design needs. */
-@theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-surface-alt: var(--surface-alt);
-  --color-foreground: var(--text);
-  --color-muted: var(--text-muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-on-accent: var(--on-accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-line: var(--accent-line);
-  --color-secondary: var(--secondary);
-  --color-secondary-ink: var(--secondary-ink);
-  --color-secondary-soft: var(--secondary-soft);
-  --color-secondary-line: var(--secondary-line);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-bad: var(--bad);
-  --color-ok-ink: var(--ok-ink);
-  --color-warn-ink: var(--warn-ink);
-  --color-bad-ink: var(--bad-ink);
-  --color-ok-soft: var(--ok-soft);
-  --color-warn-soft: var(--warn-soft);
-  --color-bad-soft: var(--bad-soft);
-  --color-ok-line: var(--ok-line);
-  --color-warn-line: var(--warn-line);
-  --color-bad-line: var(--bad-line);
+/* Fonts, tokens and base elements live in the site's recipe
+   (components/native/recipe-styles.ts): PageRenderer links it on every page
+   and the 404 document does too. Everything below paints with those tokens. */
+.t-muted { color: var(--text-muted); }
+.t-small { font-size: var(--step--1); color: var(--text-muted); }
+.t-serif { font-family: var(--font-display); font-weight: 400; }
 
-  --radius-panel: var(--radius);
-  --radius-control: var(--radius-control);
+/* The skip link every page carries (SiteChrome renders it). */
+.t-skip {
+  position: fixed;
+  left: 16px;
+  top: -64px;
+  z-index: 200;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-control);
+  padding: 10px 18px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 120ms ease;
+}
+.t-skip:focus { top: 12px; }
+
+/* ── Chrome: header row and footer columns ────────────────── */
+
+.ss-header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--hairline);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.ss-header-row { min-height: 64px; }
+.ss-brand { color: var(--ink); text-decoration: none; }
+.ss-brand:hover .ss-brand-name { color: var(--accent); }
+.ss-brand-mark { display: inline-flex; }
+.ss-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.ss-header-nav a,
+.ss-header-drop a,
+.ss-header-drawer a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.ss-header-nav a:hover,
+.ss-header-drop a:hover,
+.ss-header-drawer a:hover { color: var(--accent); }
+.ss-header-nav a[aria-current="page"] { color: var(--accent); }
+.ss-header-group summary,
+.ss-header-menu summary { cursor: pointer; color: var(--ink); }
+.ss-header-group summary:hover,
+.ss-header-menu summary:hover { color: var(--accent); }
+.ss-header-drop,
+.ss-header-drawer {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-float);
+}
+
+.ftr-col { min-width: 0; }
+.ftr-title {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  margin: 0 0 var(--space-xs);
+  color: rgba(246, 242, 234, 0.75);
+}
+.ftr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ftr-list a {
+  color: rgba(246, 242, 234, 0.92);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.ftr-list a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+.ss-footer {
+  background: var(--accent);
+  color: #f6f2ea;
+  padding-block: var(--space-2xl) var(--space-l);
+}
+.ss-footer-columns { display: flex; flex-wrap: wrap; gap: var(--space-xl) var(--space-2xl); }
+.ftr-brand { font-family: var(--font-display); font-size: 1.2rem; color: #ffffff; }
+.ftr-note { max-width: 46ch; color: rgba(246, 242, 234, 0.85); margin: var(--space-xs) 0 0; }
+.ss-footer-small {
+  margin-block-start: var(--space-xl);
+  color: rgba(246, 242, 234, 0.75);
+  font-size: var(--step--1);
+}
+.ss-footer-small a { color: rgba(246, 242, 234, 0.92); }
+
+/* ── Buttons ──────────────────────────────────────────────── */
+
+.ss-primary {
+  font: 700 1rem/1 var(--font-body);
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+.ss-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+.ss-primary:active { background: var(--accent-deeper); border-color: var(--accent-deeper); transform: translateY(1px); }
+.ss-primary[aria-disabled="true"],
+.ss-primary:disabled { opacity: 0.45; }
+.ss-primary:disabled { cursor: progress; }
+
+.ss-secondary {
+  font: 700 0.95rem/1 var(--font-body);
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.ss-secondary:hover { background: var(--accent-soft); }
+.ss-secondary:active { background: #d3e2d9; border-color: var(--accent-deep); }
+.ss-secondary[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent-deep); }
+
+/* A quiet action: underlined words, still a real target. */
+.t-quiet {
+  background: none;
+  border: 0;
+  padding: 6px 2px;
+  min-height: 24px;
+  color: var(--accent);
+  font: 700 0.95rem var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.t-quiet:hover { color: var(--accent-deep); }
+
+/* ── Fields ───────────────────────────────────────────────── */
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="search"],
+textarea,
+select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-control);
+  min-height: 44px;
+  padding: 10px 14px;
+  width: 100%;
+}
+textarea { min-height: 150px; resize: vertical; }
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+input[type="radio"], input[type="checkbox"] { accent-color: var(--accent); }
+label { font-weight: 700; }
+
+/* ── The tool frame and its controls ──────────────────────── */
+
+.ss-tool { border-width: 1.5px; }
+.ss-hint, .ss-field-hint { color: var(--text-muted); font-size: var(--step--1); }
+
+.t-upload {
+  border: 1.5px dashed var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: var(--space-m);
+  min-height: 12rem;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.t-upload:hover { border-color: var(--accent); background: #fbfaf6; }
+.t-upload[data-over], .t-upload.is-over, .t-upload[data-dragging] {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.t-upload-thumb {
+  width: 100%;
+  border-radius: calc(var(--radius-control) - 2px);
+  object-fit: cover;
+}
+
+/* The paint chips: one native radio each, its label styled as the chip. */
+.t-chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(106px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.t-chip {
+  position: relative;
+  display: block;
+  background: var(--surface);
+  border: 1.5px solid var(--chip-edge);
+  border-radius: var(--radius-control);
+  padding: 6px 6px 4px;
+  cursor: pointer;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+.t-chip:hover { border-color: var(--ink); transform: translateY(-1px); }
+.t-chip:has(input:checked) {
+  border: 1.5px solid var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.t-chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.t-chip input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.t-chip-swatch { display: block; height: 44px; border-radius: 4px; overflow: hidden; }
+.t-chip-swatch i { display: block; }
+.t-chip-swatch i:nth-child(1) { height: 40%; }
+.t-chip-swatch i:nth-child(2) { height: 30%; }
+.t-chip-swatch i:nth-child(3) { height: 30%; }
+.t-chip-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  text-align: center;
+  padding: 6px 2px 2px;
+  color: var(--ink);
+}
+
+/* The result frame: empty until a render exists; the image arrives. */
+.t-frame {
+  position: relative;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+}
+.t-frame > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.t-arrive { animation: t-arrive 300ms ease; }
+@keyframes t-arrive {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+.t-progress {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--field);
+  overflow: hidden;
+}
+.t-progress > span { display: block; height: 100%; background: var(--accent); transition: width 400ms ease; }
+
+.t-stage { font-weight: 700; color: var(--ink); }
+.t-note { color: var(--text-muted); font-size: var(--step--1); }
+
+/* ── The room redesign tool's own parts ───────────────────── */
+
+.t-input { display: grid; gap: var(--space-s); }
+.t-upload { position: relative; }
+.t-file {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.t-file:not(:disabled):hover ~ * { color: var(--accent-deep); }
+.t-file:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.t-drop-title { font-weight: 800; font-size: 1.05rem; }
+.t-legend { font-weight: 800; font-size: 0.95rem; padding: 0; }
+.t-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: var(--space-s);
+}
+.t-figure { margin: 0; }
+.t-figure figcaption { margin-block-start: 8px; }
+.t-waiting { display: grid; gap: 8px; }
+
+/* A limit or failure message sits beside the control that caused it. */
+.t-msg {
+  background: var(--accent-soft);
+  border-radius: var(--radius-control);
+  padding: 14px 16px;
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+.t-msg[data-kind="error"] { background: #f3e6e0; }
+.t-msg p { margin: 0; }
+.t-msg-title { font-weight: 800; }
+
+/* ── Cards, plans, tables ─────────────────────────────────── */
+
+.ss-plan {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: var(--space-l);
+}
+.ss-plan[data-featured] { border: 2px solid var(--accent); }
+.ss-plan-name { font-family: var(--font-body); font-weight: 800; font-size: 1.05rem; margin: 0; }
+.ss-plan-price { margin: 0; display: flex; align-items: baseline; gap: 6px; }
+.ss-plan-amount { font-family: var(--font-display); font-size: var(--step-3); line-height: 1; }
+.ss-plan-period, .ss-plan-terms { color: var(--text-muted); font-size: var(--step--1); }
+.ss-plan-features { margin: var(--space-xs) 0 0; padding: 0 0 0 1.1em; display: grid; gap: 6px; }
+.ss-plan > .ss-primary, .ss-plan > a[data-shipsite-checkout] { margin-block-start: auto; width: 100%; }
+
+table { border-collapse: collapse; inline-size: 100%; }
+th, td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--hairline);
+  font-variant-numeric: tabular-nums;
+  vertical-align: top;
+}
+th { font-weight: 800; font-size: var(--step--1); }
+
+/* ── FAQ ──────────────────────────────────────────────────── */
+
+.ss-faq { display: flex; flex-direction: column; gap: 10px; }
+.ss-faq-item {
+  background: var(--surface);
+  border-radius: var(--radius-control);
+}
+.ss-faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 14px 18px;
+  font-weight: 700;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.ss-faq-item summary::-webkit-details-marker { display: none; }
+.ss-faq-item summary::after { content: "+"; color: var(--secondary-text); font-weight: 400; }
+.ss-faq-item[open] summary::after { content: "–"; }
+.ss-faq-item summary:hover { color: var(--accent-deep); }
+.ss-faq-answer { padding: 0 18px 16px; }
+.ss-faq-answer p { margin: 0 0 8px; }
+.ss-faq-answer p:last-child { margin-block-end: 0; }
+
+/* ── Sections, figures, misc ──────────────────────────────── */
+
+.ss-band { background: var(--surface-alt); }
+.ss-band :where(a:not(.ss-primary):not(.ss-secondary):not(.t-quiet):not([data-shipsite-checkout])) { color: var(--accent-deep); }
+
+.ss-figure { margin: 0; }
+.ss-figure img { border-radius: var(--radius); border: 1.5px solid var(--ink); display: block; }
+.ss-figure figcaption { color: var(--text-muted); font-size: var(--step--1); margin-block-start: 8px; }
+
+.ss-points { padding: 0; }
+.ss-point-title { font-weight: 800; }
+
+/* The contact form's status line lives beside its submit button. */
+.t-status { min-height: 1.5em; margin: 0; font-weight: 700; }
+.t-status[data-ok="true"] { color: var(--accent-deep); }
+.t-status[data-ok="false"] { color: #8a3b2a; }
+
+/* Steps in the how-it-works list: plain numbers at text size. */
+.t-steps { counter-reset: step; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
+.t-steps > li { counter-increment: step; display: grid; grid-template-columns: 1.6em 1fr; column-gap: 10px; }
+.t-steps > li::before { content: counter(step) "."; font-weight: 800; color: var(--accent); }
+
+/* ── Plan cards: the recommended badge, the honest not-on-sale note ── */
+
+.ss-plan-badge {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-size: var(--step--1);
+  font-weight: 700;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.ss-plan .ss-plan-note { margin-block-start: auto; color: var(--text-muted); font-size: var(--step--1); }
+
+/* The billing toggle shows one cycle's cards; both sets stay in the HTML. */
+.ss-plans-wrap:has(input[value="month"]:checked) .ss-plan[data-billing="year"] { display: none; }
+.ss-plans-wrap:has(input[value="year"]:checked) .ss-plan[data-billing="month"] { display: none; }
+
+/* ── Document items: the contact page's aside and legal page lists ── */
+
+.ss-doc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-m); }
+.ss-doc-item h3 { font-size: var(--step-0); font-weight: 800; margin: 0 0 4px; }
+.ss-doc-item p { margin: 0; }
+.doc-ctas { display: flex; flex-wrap: wrap; gap: var(--space-s); align-items: center; margin: var(--space-m) 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .t-arrive { animation: none; }
 }
