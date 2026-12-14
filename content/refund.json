@@ -1,0 +1,119 @@
+{
+  "title": "Refund Policy – AI Room Design",
+  "description": "How to request a refund for a Pro or Studio plan at AI Room Design, what we review, and how cancelling differs from a refund.",
+  "h1": "Refund Policy",
+  "heroText": "Subscriptions on AI Room Design can be cancelled at any time from the pricing page, and refund requests are reviewed individually through the contact form. This page explains what we ask for, what we can refund and what sits outside a refund.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "when-we-refund",
+      "title": "When we refund",
+      "body": "Every render is charged against your plan's monthly allowance, and we want the renders you pay for to be worth paying for. Refunds are decided case by case: we look at what you were charged, what you used, and what went wrong.",
+      "items": [
+        {
+          "title": "A charge you did not expect",
+          "body": "A renewal charge, a double charge, or a charge for a plan you believed you had cancelled. We verify the billing record and refund the charge if it was ours."
+        },
+        {
+          "title": "The tool failed to deliver",
+          "body": "Renders that repeatedly failed, produced a corrupted image, or never preserved the room you uploaded. Tell us which photos and styles were affected."
+        },
+        {
+          "title": "A plan that does not fit",
+          "body": "You signed up for Pro or Studio and the renders did not suit your project. We review these requests within the paid period they were made in."
+        }
+      ]
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Write to us through the form on the contact page. We cannot act on a request we cannot trace, so include the details below.",
+      "steps": [
+        {
+          "title": "Send the request",
+          "body": "Use the contact form. Include the email address on the account, the plan and billing period you were charged for (for example Pro monthly at $9, or Studio yearly), the date of the charge, and one sentence on what went wrong."
+        },
+        {
+          "title": "We review it",
+          "body": "We check the billing record and the failed or unused renders against what you describe. Most reviews are answered within a few business days; complex ones can take longer."
+        },
+        {
+          "title": "The refund goes back",
+          "body": "Approved refunds are returned through the original payment method. The card issuer decides when the money appears; that part usually takes a few extra days."
+        }
+      ]
+    },
+    {
+      "id": "cancelling-vs-refund",
+      "title": "Cancelling is not a refund",
+      "body": "Cancelling a subscription stops the next charge; it does not return money already charged. If you cancel a Pro plan mid-month, your 90 renders a month stay available until the paid period ends, and no further charge is made.",
+      "items": [
+        {
+          "title": "Cancel anytime",
+          "body": "You can cancel from the pricing page at any time. No cancellation fee, and no need to give a reason."
+        },
+        {
+          "title": "Keep your allowance",
+          "body": "Renders left in the paid period are not paid back at cancellation. Use them to compare a scandinavian style with an industrial style in your living room, or for empty room staging before you list a property, until the period ends."
+        },
+        {
+          "title": "The intro price",
+          "body": "New customers can start Pro at $5 for the first month. Cancelling before the month ends keeps the charge for that month; it is the price of the renders already available to you."
+        }
+      ]
+    },
+    {
+      "id": "outside-a-refund",
+      "title": "What a refund does not cover",
+      "body": "Some situations sit outside a refund, and we say so plainly rather than leave them to surprise you.",
+      "items": [
+        {
+          "title": "Used renders you are satisfied with",
+          "body": "A render that worked and shows your room redesigned as a photorealistic render is delivered work. Before and after comparisons are the product doing its job."
+        },
+        {
+          "title": "Allowance you did not use",
+          "body": "Unused renders at the end of a billing period do not roll over and are not refunded. The allowance resets with the period instead."
+        },
+        {
+          "title": "Your own inputs",
+          "body": "Results shaped by a low-resolution photo, a blurred upload or a photo of a room the tool cannot read. For the best interior design styles output, upload a clear, well-lit photo of the room."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I get a refund after my first month?",
+      "answer": "Yes, if the tool failed to deliver what it promises or a charge was wrong. Write through the contact form with the account email, the plan, the charge date and what went wrong. We review each request individually and return approved refunds to the original payment method."
+    },
+    {
+      "question": "What happens to my renders when I cancel?",
+      "answer": "Your plan's renders stay available until the end of the period you paid for, then the account returns to the free allowance. Cancelling stops future charges; it does not refund the current period."
+    },
+    {
+      "question": "Do unused renders roll over to the next month?",
+      "answer": "No. Renders left at the end of a billing period do not carry over and are not refunded. Each period starts with a fresh allowance."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Room Design"
+    }
+  }
+}

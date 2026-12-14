@@ -1,0 +1,211 @@
+{
+  "title": "Pricing & Plans – AI Room Design",
+  "description": "Free first renders, then Pro from $5 for your first month. Compare render quotas, resolution and commercial use across plans.",
+  "h1": "Simple pricing",
+  "heroText": "Plans for anyone redesigning a room: try free, then pay only while the project lasts.",
+  "ctas": [
+    {
+      "label": "Start free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Three paid tiers, monthly or yearly. The yearly toggle shows each plan's monthly equivalent.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "For a first look at your own room. 1 render a day without signing in, or 30 renders a month once you sign in with Google. Standard-resolution downloads. 12 interior styles."
+        },
+        {
+          "title": "Pro — $5 for your first month — new customers only",
+          "body": "$5 for your first month, then $9 a month. Everything in Free, at 90 renders a month. Priority queue — paid renders run ahead of free ones. Commercial use of your renders. For homeowners and renters comparing styles through a renovation decision."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "$7.50 a month, billed as $90 a year. The yearly way to run Pro: the same 90 renders a month, priority queue and commercial use, one payment covering the whole renovation period."
+        },
+        {
+          "title": "Studio",
+          "body": "$19 a month. The sharpest, most detailed renders the tool makes of your room: 120 renders a month with high-resolution downloads. Everything in Pro, including commercial use. For results you hand to contractors or use in a listing."
+        },
+        {
+          "title": "Studio yearly",
+          "body": "$15.83 a month, billed as $190 a year. The yearly way to run Studio: the same 120 renders a month with high-resolution downloads, one payment covering the whole project."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "One row per difference.",
+      "table": {
+        "caption": "Plan differences",
+        "columns": [
+          "What changes",
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Renders",
+              "1 a day without sign-in; 30 a month signed in",
+              "90 a month",
+              "120 a month"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-15"
+          },
+          {
+            "cells": [
+              "Downloads",
+              "Standard resolution",
+              "Standard resolution",
+              "High resolution"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-15"
+          },
+          {
+            "cells": [
+              "Priority queue",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-15"
+          },
+          {
+            "cells": [
+              "Commercial use",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-15"
+          },
+          {
+            "cells": [
+              "Styles",
+              "12 popular styles",
+              "Every style",
+              "Every style"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Good to know",
+      "body": "Plans are not open for sale yet: nothing on this page takes a payment today, and the tool itself is free to use. The prices above are what checkout will charge once payments are connected. When sales open, you can cancel anytime, and refunds follow the refund policy."
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "The questions buyers ask before checkout."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I cancel my subscription?",
+      "answer": "Yes, anytime. Your plan stays active until the end of the period you have paid for, and you keep your quota until then."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refunds follow the terms on the [refund policy](/refund/) page. If you believe a charge is wrong, write to us through the [contact page](/contact/) with the email you paid with."
+    },
+    {
+      "question": "Do unused renders roll over?",
+      "answer": "No. Your monthly quota resets at the start of each billing cycle, and unused renders do not carry over."
+    },
+    {
+      "question": "Am I charged tax on top?",
+      "answer": "When sales open, the hosted checkout will show any tax that applies before you confirm the payment — the amount you see there is what you pay."
+    },
+    {
+      "question": "Who is the first-month $5 for?",
+      "answer": "New customers only, on the Pro monthly plan, once. After the first month the plan continues at $9 a month, and you can cancel before that."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "AI Room Design Pro and Studio plans",
+        "description": "Subscription plans for the AI Room Design render tool: Free, Pro and Studio, monthly or yearly.",
+        "brand": {
+          "@type": "Brand",
+          "name": "AI Room Design"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "5",
+            "priceCurrency": "USD",
+            "description": "$5 for the first month for new customers, then $9 a month, 90 renders a month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "90",
+            "priceCurrency": "USD",
+            "description": "$90 a year, 90 renders a month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19",
+            "priceCurrency": "USD",
+            "description": "$19 a month, 120 HD renders a month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "190",
+            "priceCurrency": "USD",
+            "description": "$190 a year, 120 renders a month"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I cancel my subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, anytime. Your plan stays active until the end of the period you have paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds follow the terms on the refund policy page."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Contact AI Room Design",
+  "description": "Write to AI Room Design about wrong-looking renders, billing questions or privacy requests.",
+  "h1": "Contact AI Room Design",
+  "heroText": "This site is run independently by its owner. Use the message form on this page — it is the fastest way to reach us, and every message is read.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "One place per kind of message, with what to include so it can be acted on.",
+      "items": [
+        {
+          "title": "A render that looks wrong",
+          "body": "Include the photo you uploaded, the style chip you picked and what you expected, so the problem can be reproduced."
+        },
+        {
+          "title": "A billing or plan question",
+          "body": "Include the email address you paid with and the date of the charge. Most answers are on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want deleted and the account email it belongs to."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What we cannot help with",
+      "body": "We are a visualisation tool, not a design service: we cannot give interior design advice, produce construction drawings, or take on commissioned rendering projects."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact AI Room Design",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Room Design"
+    }
+  }
+}

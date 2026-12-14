@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.open-next/
+dist/
+.wrangler/
+.cache/
+shots/
+*.log
+.DS_Store
