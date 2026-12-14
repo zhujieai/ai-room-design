@@ -814,6 +814,7 @@
     }
   ],
   "footerNote": "AI Room Design is an independent site run by its owner and is not affiliated with any brand named on it. Renders are visualisations of style options, not construction documents or design advice.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -821,6 +822,5 @@
       "google_sign_in",
       "payment_platform"
     ]
-  },
-  "attribution": false
+  }
 }

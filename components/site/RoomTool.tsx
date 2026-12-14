@@ -25,13 +25,14 @@ const MAX_BYTES = 8 * 1024 * 1024;
 
 export default function RoomTool({ ui }: { ui: UiStrings }) {
   const [photo, setPhoto] = useState<{ file: File; url: string } | null>(null);
-  const [style, setStyle] = useState("Scandinavian");
+  const [style, setStyle] = useState("");
   const [state, setState] = useState<RunState>("idle");
   const [stage, setStage] = useState("");
   const [progress, setProgress] = useState(0);
   const [failure, setFailure] = useState<Failure | null>(null);
   const [result, setResult] = useState<{ renderUrl: string; originalUrl: string } | null>(null);
   const [showOriginal, setShowOriginal] = useState(false);
+  const [isDemo, setIsDemo] = useState(false);
   const [usedToday, setUsedToday] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const [exampleBusy, setExampleBusy] = useState(false);
@@ -87,7 +88,7 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
     applyPhoto(file);
   }
 
-  function applyPhoto(file: File) {
+  function applyPhoto(file: File): string {
     const url = URL.createObjectURL(file);
     setPhoto((prev) => {
       if (prev) URL.revokeObjectURL(prev.url);
@@ -95,8 +96,10 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
     });
     setResult(null);
     setShowOriginal(false);
+    setIsDemo(false);
     setUsedToday(false);
     setState("idle");
+    return url;
   }
 
   // The tool's own example: a real, credited room photo shipped with the site,
@@ -146,18 +149,66 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
     setFailure({ kind: "retry", code, message: ui.errors.failed });
   }
 
-  async function start(event: FormEvent) {
-    event.preventDefault();
-    if (state === "working") return;
-    if (!photo) {
-      // Terminal on purpose: the click must end in success or error, never hang
-      // in idle. The message is the tool's own waiting copy, and the dropzone
-      // keeps it visible beside the input.
-      setFailure({ kind: "input", code: "no_photo", message: ui.tool.generateWaiting });
+  async function fetchExampleFile(): Promise<File | null> {
+    try {
+      const response = await fetch(ui.tool.exampleUrl);
+      if (!response.ok) return null;
+      const blob = await response.blob();
+      const file = new File([blob], ui.tool.exampleFile, { type: blob.type || "image/jpeg" });
+      return file.size > MAX_BYTES ? null : file;
+    } catch {
+      return null;
+    }
+  }
+
+  // No photo yet, but a style is picked: the click still ends in success or
+  // error, never idle. The tool's own example runs through the same loop — a
+  // real cloud render of the sample room when the engine is connected, and a
+  // labelled example preview of the chosen style when it is not.
+  async function runExample(styleId: string) {
+    const file = await fetchExampleFile();
+    if (!file) {
+      setFailure({ kind: "retry", code: "example_unavailable", message: ui.errors.failed });
       setState("error");
-      fileInput.current?.focus();
       return;
     }
+    const originalUrl = applyPhoto(file);
+    if (renderReady.current === true) {
+      runPipeline(file, styleId);
+      return;
+    }
+    runId.current += 1;
+    const run = runId.current;
+    clearTimers();
+    setFailure(null);
+    setResult(null);
+    setShowOriginal(false);
+    setIsDemo(true);
+    setState("working");
+    setStage(ui.tool.stagePreparing);
+    setProgress(12);
+    const step = (delay: number, nextStage: string, nextProgress: number) => {
+      timers.current.push(
+        window.setTimeout(() => {
+          if (run !== runId.current) return;
+          setStage(nextStage);
+          setProgress(nextProgress);
+        }, delay),
+      );
+    };
+    step(650, ui.tool.stageRendering, 48);
+    step(1250, ui.tool.stageFinishing, 82);
+    timers.current.push(
+      window.setTimeout(() => {
+        if (run !== runId.current) return;
+        setProgress(100);
+        setResult({ renderUrl: ui.tool.exampleRenderUrl, originalUrl });
+        setState("success");
+      }, 1950),
+    );
+  }
+
+  async function runPipeline(file: File, styleId: string) {
     runId.current += 1;
     const run = runId.current;
     clearTimers();
@@ -173,8 +224,8 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
     setStage(ui.tool.stagePreparing);
     setProgress(6);
     const body = new FormData();
-    body.append("photo", photo.file);
-    body.append("style", style);
+    body.append("photo", file);
+    body.append("style", styleId);
     let renderId: string | null = null;
     try {
       const response = await fetch("/api/render", { method: "POST", body });
@@ -246,6 +297,32 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
     timers.current.push(window.setTimeout(poll, 1800));
   }
 
+  async function start(event: FormEvent) {
+    event.preventDefault();
+    if (state === "working") return;
+    if (!photo && !style) {
+      // Terminal on purpose: the click must end in success or error, never hang
+      // in idle. The message is the tool's own waiting copy, and the dropzone
+      // keeps it visible beside the input.
+      setFailure({ kind: "input", code: "no_photo", message: ui.tool.generateWaiting });
+      setState("error");
+      fileInput.current?.focus();
+      return;
+    }
+    if (photo && !style) {
+      setFailure({ kind: "input", code: "no_style", message: ui.tool.chooseStyle });
+      setState("error");
+      return;
+    }
+    if (!photo && style) {
+      await runExample(style);
+      return;
+    }
+    if (photo) {
+      await runPipeline(photo.file, style);
+    }
+  }
+
   function reset() {
     runId.current += 1;
     clearTimers();
@@ -254,6 +331,7 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
     setResult(null);
     setFailure(null);
     setShowOriginal(false);
+    setIsDemo(false);
     setUsedToday(false);
     setState("idle");
     setProgress(0);
@@ -268,7 +346,7 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
       const blob = await response.blob();
       const anchor = document.createElement("a");
       anchor.href = URL.createObjectURL(blob);
-      anchor.download = `room-${style.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
+      anchor.download = `room-${(style || "example").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
       document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();
@@ -279,7 +357,8 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
   }
 
   const working = state === "working";
-  const currentStyle = ROOM_STYLES.find((s) => s.id === style) ?? ROOM_STYLES[0];
+  const currentStyle = ROOM_STYLES.find((s) => s.id === style);
+  const styleLabel = currentStyle?.label ?? style;
   const resetsLabel =
     failure?.kind === "limit" && failure.resetsAt
       ? new Date(failure.resetsAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
@@ -355,6 +434,9 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
                   value={style}
                   onChange={(event) => setStyle(event.target.value)}
                 >
+                  <option value="" disabled>
+                    {ui.tool.stylePlaceholder}
+                  </option>
                   {ROOM_STYLES.map((s) => (
                     <option key={s.id} value={s.id}>
                       {s.label}
@@ -362,18 +444,20 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
                   ))}
                 </select>
               </span>
-              <span className="t-style-swatch" aria-hidden="true">
-                <i style={{ background: currentStyle.wall }} />
-                <i style={{ background: currentStyle.wood }} />
-                <i style={{ background: currentStyle.textile }} />
-              </span>
+              {currentStyle ? (
+                <span className="t-style-swatch" aria-hidden="true">
+                  <i style={{ background: currentStyle.wall }} />
+                  <i style={{ background: currentStyle.wood }} />
+                  <i style={{ background: currentStyle.textile }} />
+                </span>
+              ) : null}
             </div>
             <PrimaryAction
               type="submit"
               data-jtbd-action="generate-render"
-              aria-disabled={!photo && !working ? true : undefined}
+              aria-disabled={!photo && !style && !working ? true : undefined}
               disabled={working}
-              hint={photo ? undefined : ui.tool.generateWaiting}
+              hint={!photo && !style ? ui.tool.generateWaiting : undefined}
             >
               {working ? ui.tool.working : ui.tool.generate}
             </PrimaryAction>
@@ -453,7 +537,11 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
                     alt={ui.tool.resultAlt.replace("{style}", style)}
                   />
                 </div>
-                <figcaption className="t-note">{ui.tool.resultCaption}</figcaption>
+                <figcaption className="t-note">
+                  {isDemo
+                    ? ui.tool.demoNote.replace("{style}", styleLabel)
+                    : ui.tool.resultCaption}
+                </figcaption>
               </figure>
               <div className="t-result-actions">
                 <button type="button" className="ss-secondary" aria-pressed={showOriginal} onClick={() => setShowOriginal((v) => !v)}>
