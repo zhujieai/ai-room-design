@@ -150,6 +150,11 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
     event.preventDefault();
     if (state === "working") return;
     if (!photo) {
+      // Terminal on purpose: the click must end in success or error, never hang
+      // in idle. The message is the tool's own waiting copy, and the dropzone
+      // keeps it visible beside the input.
+      setFailure({ kind: "input", code: "no_photo", message: ui.tool.generateWaiting });
+      setState("error");
       fileInput.current?.focus();
       return;
     }
@@ -284,6 +289,9 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
     <div
       data-capability="room-redesign"
       data-operation="tool-spec"
+      data-tool=""
+      data-state={state}
+      data-error={state === "error" ? failure?.code ?? "unknown" : undefined}
       data-tool-blocker={failure?.kind === "unconnected" ? failure.code : undefined}
       className="t-tool"
     >
@@ -387,6 +395,8 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
             {failure ? (
               <div
                 className="t-msg"
+                data-tool-output=""
+                data-state={state}
                 data-kind={failure.kind === "input" ? "error" : "info"}
                 role={failure.kind === "input" ? "alert" : "status"}
                 data-task-reason={failure.code}
@@ -433,7 +443,7 @@ export default function RoomTool({ ui }: { ui: UiStrings }) {
         }
         result={
           result ? (
-            <div className="t-result" data-tool-output="">
+            <div className="t-result" data-tool-output="" data-state="success">
               <figure className="t-figure">
                 <div className="t-frame">
                   <img

@@ -6,461 +6,303 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "AI Room Design: Redesign Your Room from a Photo",
-    "description": "Upload a photo of your room and see it redesigned in your chosen interior style. Free first render, no sign up needed.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "AI Room Design",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "b4be8aa3d6970040d75f8c48e2f909c03f374d546bba1efb4a3309319cc2ad92",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:a41f03ddce114ec62fea69fd653f054a688943180f78a0a83f225095b4835171",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing & Plans – AI Room Design",
-    "description": "Free first renders, then Pro from $5 for your first month. Compare render quotas, resolution and commercial use across plans.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "28dc01690d65f765c8a6e03e8b0807cd5363e69bbec82ec68cbca1f614578267",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:2158114fe9299e763cc2b512f311e51c812d5cf6132882951b0b50e39c414081",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact AI Room Design",
-    "description": "Write to AI Room Design about wrong-looking renders, billing questions or privacy requests.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "49cffdc4cfeeba5b80fd7aad9bd3e64c5895f958510dcbabebded609ffc6f846",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:2eda056b006bf3be9233e50f47282584cb7f67537358b4c30bb89337fcacc1eb",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – AI Room Design",
-    "description": "What AI Room Design collects, who processes it, how long it is kept, and how to have it deleted.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:575f088c6deca25fe3e8ba3a4cf5cfb9bc62bcf7e5777941679a5eb2f1cb313d",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service – AI Room Design",
-    "description": "The terms for using AI Room Design: acceptable use, what renders are, liability, and account termination.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:5aa0d4e94e054c828ad3b9bf05fc7d33cb8dec92afd5d30e9246e60b54358f82",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy – AI Room Design",
-    "description": "This site sets no advertising or tracking cookies — only what sign-in and checkout need.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy – AI Room Design",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:aefa6ed0a054e7aa9691ea0dc3ad774ece556dc1b573fc015e0a7b2f43dddabf",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Policy – AI Room Design",
-    "description": "How to request a refund for a Pro or Studio plan at AI Room Design, what we review, and how cancelling differs from a refund.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy – AI Room Design",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:ffc879123b8d17bf409405711284d891eddf5d6dd72b45db817260d685ac22f4",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI Room Design: Redesign Your Room from a Photo",
+      "description": "Upload a photo of your room and see it redesigned in your chosen interior style. Free first render, no sign up needed.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "AI Room Design",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "b4be8aa3d6970040d75f8c48e2f909c03f374d546bba1efb4a3309319cc2ad92",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:a41f03ddce114ec62fea69fd653f054a688943180f78a0a83f225095b4835171",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing & Plans – AI Room Design",
+      "description": "Free first renders, then Pro from $5 for your first month. Compare render quotas, resolution and commercial use across plans.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "28dc01690d65f765c8a6e03e8b0807cd5363e69bbec82ec68cbca1f614578267",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:2158114fe9299e763cc2b512f311e51c812d5cf6132882951b0b50e39c414081",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact AI Room Design",
+      "description": "Write to AI Room Design about wrong-looking renders, billing questions or privacy requests.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "49cffdc4cfeeba5b80fd7aad9bd3e64c5895f958510dcbabebded609ffc6f846",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:2eda056b006bf3be9233e50f47282584cb7f67537358b4c30bb89337fcacc1eb",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – AI Room Design",
+      "description": "What AI Room Design collects, who processes it, how long it is kept, and how to have it deleted.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:575f088c6deca25fe3e8ba3a4cf5cfb9bc62bcf7e5777941679a5eb2f1cb313d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – AI Room Design",
+      "description": "The terms for using AI Room Design: acceptable use, what renders are, liability, and account termination.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:5aa0d4e94e054c828ad3b9bf05fc7d33cb8dec92afd5d30e9246e60b54358f82",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy – AI Room Design",
+      "description": "This site sets no advertising or tracking cookies — only what sign-in and checkout need.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy – AI Room Design",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:aefa6ed0a054e7aa9691ea0dc3ad774ece556dc1b573fc015e0a7b2f43dddabf",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy – AI Room Design",
+      "description": "How to request a refund for a Pro or Studio plan at AI Room Design, what we review, and how cancelling differs from a refund.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy – AI Room Design",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:ffc879123b8d17bf409405711284d891eddf5d6dd72b45db817260d685ac22f4",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    }
+  ],
   "nav": [
-  {
-    "label": "Redesign",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Redesign",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#f6f2ea",
-  "surface": "#ffffff",
-  "text": "#26241e",
-  "accent": "#0e5a45",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "sample-board pages: one strong panel or band per screen on a",
-  "navigationModel": "header with brand left, three grouped links and a Sign in ac",
-  "heroComposition": "one compact serif title line reading as the tool's name, the",
-  "radiusFamily": "sample-board corners: panels 14px, controls and chips 8px, a",
-  "buttonGeometry": "flat solid rectangles, 8px radius; the primary is the only v",
-  "surfaceTreatment": "panels are white surfaces one tone step from the warm plaste",
-  "backgroundTexture": "none: a clean warm plaster-white ground, the swatch chips ca",
-  "dataDisplay": "plans and comparisons in real tables and priced cards; style",
-  "iconLanguage": "1.5px rounded-stroke line icons in ink, only for upload, fil",
-  "sectionSequence": [
-    "tool",
-    "how-it-works",
-    "style-chips",
-    "faq",
-    "closing-back-to-the-tool"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "chip select lifts 2px with a 150ms ease",
-    "render result fades in over 300ms when data-state flips to s",
-    "progress bar fills while the stage line names the step"
-  ],
-  "typeScale": 1.35,
-  "headingWeight": 400,
-  "headingCase": "none",
-  "contentMeasure": 78,
-  "maxWidth": 1160,
-  "colors": {
     "background": "#f6f2ea",
     "surface": "#ffffff",
     "text": "#26241e",
     "accent": "#0e5a45",
-    "secondary": "#a9803f",
-    "gradient": {
-      "angle": 195,
-      "from": "#dae0d6",
-      "to": "#b0c4b9"
-    },
-    "font": "'Karla', 'Segoe UI', Helvetica, Arial, sans-serif",
-    "headingFont": "'DM Serif Display', Georgia, 'Times New Roman', serif"
+    "font": "system-ui, sans-serif"
   },
-  "variantDefaults": {
-    "hero": "one compact serif line, the tool's name, nothing else above",
-    "cards": "paint-chip cards with a three-band colour strip header",
-    "tool": "one framed sample-board panel; the primary button is its onl"
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1,
-      "section": 1.15
-    },
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 0.8,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "See your room, restyled.",
-    "lede": "Upload a photo, pick a style, and see the same room redesigned — your first render is free, no sign-up."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+  "visual": {
+    "layoutArchetype": "sample-board pages: one strong panel or band per screen on a",
+    "navigationModel": "header with brand left, three grouped links and a Sign in ac",
+    "heroComposition": "one compact serif title line reading as the tool's name, the",
+    "radiusFamily": "sample-board corners: panels 14px, controls and chips 8px, a",
+    "buttonGeometry": "flat solid rectangles, 8px radius; the primary is the only v",
+    "surfaceTreatment": "panels are white surfaces one tone step from the warm plaste",
+    "backgroundTexture": "none: a clean warm plaster-white ground, the swatch chips ca",
+    "dataDisplay": "plans and comparisons in real tables and priced cards; style",
+    "iconLanguage": "1.5px rounded-stroke line icons in ink, only for upload, fil",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "style-chips",
+      "faq",
+      "closing-back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "chip select lifts 2px with a 150ms ease",
+      "render result fades in over 300ms when data-state flips to s",
+      "progress bar fills while the stage line names the step"
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 400,
+    "headingCase": "none",
+    "contentMeasure": 78,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#f6f2ea",
+      "surface": "#ffffff",
+      "text": "#26241e",
+      "accent": "#0e5a45",
+      "secondary": "#a9803f",
+      "gradient": {
+        "angle": 195,
+        "from": "#dae0d6",
+        "to": "#b0c4b9"
       },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "hero",
-                "variant": "compact serif tool-title line, one line, nothing else above",
-                "source": "try-it",
-                "emphasis": "lead"
-              },
-              {
-                "type": "tool",
-                "variant": "sample-board panel: upload well left, swatch-chip style stri",
-                "label": "room redesign tool",
-                "capability": "room-redesign",
-                "motion": "progress bar and stage line while the render runs; result fa"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "three steps with step numbers at text size, photo of an empt",
-                "source": "how-it-works-brief"
-              },
-              {
-                "type": "cards",
-                "variant": "paint-chip cards: each style a three-band colour strip (wall",
-                "source": "styles"
-              },
-              {
-                "type": "faq",
-                "variant": "collapsed questions opening to answers",
-                "source": "faq"
-              },
-              {
-                "type": "actions",
-                "variant": "closing band whose one action says the tool's own verb and l",
-                "source": "try-it"
-              }
-            ]
-          }
-        ]
+      "font": "'Karla', 'Segoe UI', Helvetica, Arial, sans-serif",
+      "headingFont": "'DM Serif Display', Georgia, 'Times New Roman', serif"
+    },
+    "variantDefaults": {
+      "hero": "one compact serif line, the tool's name, nothing else above",
+      "cards": "paint-chip cards with a three-band colour strip header",
+      "tool": "one framed sample-board panel; the primary button is its onl"
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.15
       },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "compact pricing headline with the monthly/yearly toggle besi",
-                  "source": "plans"
-                },
-                {
-                  "type": "cards",
-                  "variant": "three plan cards side by side on one screen: Free quieter, P",
-                  "source": "plans"
-                },
-                {
-                  "type": "table",
-                  "variant": "one row per difference, recommended column tinted",
-                  "source": "comparison",
-                  "mobilePresentation": "cards"
-                },
-                {
-                  "type": "prose",
-                  "variant": "one trust line under the table",
-                  "source": "trust"
-                },
-                {
-                  "type": "faq",
-                  "variant": "collapsed billing questions",
-                  "source": "faq"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "See your room, restyled.",
+      "lede": "Upload a photo, pick a style, and see the same room redesigned — your first render is free, no sign-up."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "hero",
-                  "source": "what-to-write",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "prose",
-                  "source": "what-we-cannot-help"
-                }
-              ]
-            },
-            {
-              "type": "aside",
-              "span": 5,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "what to include, grouped by message kind, sitting beside the",
-                  "source": "what-to-write"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -522,305 +364,486 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [],
-  "toolSpecs": [
-  {
-    "id": "room-redesign",
-    "title": "Redesign my room",
-    "jtbd": "Turn an uploaded room photo into a photorealistic render of the same room redesigned in the visitor's chosen interior style, preserving the room's walls, windows and layout.",
-    "inputs": [
-      {
-        "id": "photo",
-        "kind": "file",
-        "label": "Room photo",
-        "required": true,
-        "typical": {
-          "kind": "photo",
-          "profile": "a phone JPEG of a room in daylight, 2–8 MB, clear walls"
-        }
-      },
-      {
-        "id": "style",
-        "kind": "select",
-        "label": "Interior style",
-        "required": true,
-        "options": [
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "value": "Minimalist",
-            "label": "Minimalist"
+            "type": "nav"
           },
           {
-            "value": "Scandinavian",
-            "label": "Scandinavian"
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "compact pricing headline with the monthly/yearly toggle besi",
+                    "source": "plans"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "three plan cards side by side on one screen: Free quieter, P",
+                    "source": "plans"
+                  },
+                  {
+                    "type": "table",
+                    "variant": "one row per difference, recommended column tinted",
+                    "source": "comparison",
+                    "mobilePresentation": "cards"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "one trust line under the table",
+                    "source": "trust"
+                  },
+                  {
+                    "type": "faq",
+                    "variant": "collapsed billing questions",
+                    "source": "faq"
+                  }
+                ]
+              }
+            ]
           },
           {
-            "value": "Industrial",
-            "label": "Industrial"
-          },
-          {
-            "value": "Japandi",
-            "label": "Japandi"
-          },
-          {
-            "value": "Mid-century modern",
-            "label": "Mid-century modern"
-          },
-          {
-            "value": "Bohemian",
-            "label": "Bohemian"
-          },
-          {
-            "value": "Coastal",
-            "label": "Coastal"
-          },
-          {
-            "value": "Farmhouse",
-            "label": "Farmhouse"
-          },
-          {
-            "value": "Art deco",
-            "label": "Art deco"
-          },
-          {
-            "value": "Wabi-sabi",
-            "label": "Wabi-sabi"
-          },
-          {
-            "value": "Maximalist",
-            "label": "Maximalist"
-          },
-          {
-            "value": "Rustic",
-            "label": "Rustic"
+            "type": "footer"
           }
         ]
       }
-    ],
-    "output": {
-      "label": "Photorealistic render",
-      "description": "The same room redesigned in the chosen style, shown with a Show original compare and a Download render control"
     },
-    "acceptance": [
-      {
-        "id": "idle-hint",
-        "given": {},
-        "expect": [
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "kind": "contains",
-            "value": "Add a photo"
+            "type": "nav"
           },
           {
-            "kind": "not-contains",
-            "value": "Show original"
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "source": "what-to-write",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-we-cannot-help"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "what to include, grouped by message kind, sitting beside the",
+                    "source": "what-to-write"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
           }
-        ],
-        "files": {
-          "photo": null
-        }
-      },
-      {
-        "id": "render-success",
-        "given": {
-          "style": "Scandinavian"
-        },
-        "expect": [],
-        "actions": [
-          {
-            "do": "upload",
-            "target": "photo",
-            "fixture": "image-png"
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait",
-            "ms": 3000
-          },
-          {
-            "do": "assert-attr",
-            "target": "[data-tool]",
-            "attr": "data-state",
-            "equals": "success"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool]",
-            "contains": "Show original"
-          },
-          {
-            "do": "download",
-            "target": "Download render",
-            "type": "png"
-          }
-        ],
-        "files": {
-          "photo": null
-        }
+        ]
       }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "compact serif tool-title line, one line, nothing else above",
+                    "source": "try-it",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "sample-board panel: upload well left, swatch-chip style stri",
+                    "label": "room redesign tool",
+                    "capability": "room-redesign",
+                    "motion": "progress bar and stage line while the render runs; result fa"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "three steps with step numbers at text size, photo of an empt",
+                    "source": "how-it-works-brief"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "paint-chip cards: each style a three-band colour strip (wall",
+                    "source": "styles"
+                  },
+                  {
+                    "type": "faq",
+                    "variant": "collapsed questions opening to answers",
+                    "source": "faq"
+                  },
+                  {
+                    "type": "actions",
+                    "variant": "closing band whose one action says the tool's own verb and l",
+                    "source": "try-it"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "room-redesign",
+      "title": "Redesign my room",
+      "jtbd": "Turn an uploaded room photo into a photorealistic render of the same room redesigned in the visitor's chosen interior style, preserving the room's walls, windows and layout.",
+      "inputs": [
+        {
+          "id": "photo",
+          "kind": "file",
+          "label": "Room photo",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "a phone JPEG of a room in daylight, 2–8 MB, clear walls"
+          }
+        },
+        {
+          "id": "style",
+          "kind": "select",
+          "label": "Interior style",
+          "required": true,
+          "options": [
+            {
+              "value": "Minimalist",
+              "label": "Minimalist"
+            },
+            {
+              "value": "Scandinavian",
+              "label": "Scandinavian"
+            },
+            {
+              "value": "Industrial",
+              "label": "Industrial"
+            },
+            {
+              "value": "Japandi",
+              "label": "Japandi"
+            },
+            {
+              "value": "Mid-century modern",
+              "label": "Mid-century modern"
+            },
+            {
+              "value": "Bohemian",
+              "label": "Bohemian"
+            },
+            {
+              "value": "Coastal",
+              "label": "Coastal"
+            },
+            {
+              "value": "Farmhouse",
+              "label": "Farmhouse"
+            },
+            {
+              "value": "Art deco",
+              "label": "Art deco"
+            },
+            {
+              "value": "Wabi-sabi",
+              "label": "Wabi-sabi"
+            },
+            {
+              "value": "Maximalist",
+              "label": "Maximalist"
+            },
+            {
+              "value": "Rustic",
+              "label": "Rustic"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Photorealistic render",
+        "description": "The same room redesigned in the chosen style, shown with a Show original compare and a Download render control"
+      },
+      "acceptance": [
+        {
+          "id": "idle-hint",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Add a photo"
+            },
+            {
+              "kind": "not-contains",
+              "value": "Show original"
+            }
+          ],
+          "files": {
+            "photo": null
+          }
+        },
+        {
+          "id": "render-success",
+          "given": {
+            "style": "Scandinavian"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "photo",
+              "fixture": "image-png"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 3000
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "equals": "success"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool]",
+              "contains": "Show original"
+            },
+            {
+              "do": "download",
+              "target": "Download render",
+              "type": "png"
+            }
+          ],
+          "files": {
+            "photo": null
+          }
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "The uploaded photo and style choice are sent to the site's server to make the render and are deleted automatically within 24 hours; they are never used to train models."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "vision-analyze"
     ],
-    "execution": "server",
-    "privacy": "upload-ephemeral",
-    "privacyNote": "The uploaded photo and style choice are sent to the site's server to make the render and are deleted automatically within 24 hours; they are never used to train models."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["vision-analyze"],"toolPromises":["Turn an uploaded room photo into a photorealistic render of the same room redesigned in the visitor's chosen interior style, preserving the room's walls, windows and layout."],"requiresAuth":true,"requiresBilling":false},
+    "toolPromises": [
+      "Turn an uploaded room photo into a photorealistic render of the same room redesigned in the visitor's chosen interior style, preserving the room's walls, windows and layout."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "c5b03bc0711bdb710d2b4a50a017d21130cfc38feae7811aad1a5090c94627ba",
   "assetPlan": [
-  {
-    "path": "/images/entities/renders.svg",
-    "subject": "Renders",
-    "purpose": "",
-    "alt": "Renders",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Renders",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/downloads.svg",
-    "subject": "Downloads",
-    "purpose": "",
-    "alt": "Downloads",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Downloads",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/priority-queue.svg",
-    "subject": "Priority queue",
-    "purpose": "",
-    "alt": "Priority queue",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Priority queue",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/commercial-use.svg",
-    "subject": "Commercial use",
-    "purpose": "",
-    "alt": "Commercial use",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Commercial use",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/styles.svg",
-    "subject": "Styles",
-    "purpose": "",
-    "alt": "Styles",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Styles",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/renders.svg",
+      "subject": "Renders",
+      "purpose": "",
+      "alt": "Renders",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Renders",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/downloads.svg",
+      "subject": "Downloads",
+      "purpose": "",
+      "alt": "Downloads",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Downloads",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/priority-queue.svg",
+      "subject": "Priority queue",
+      "purpose": "",
+      "alt": "Priority queue",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Priority queue",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/commercial-use.svg",
+      "subject": "Commercial use",
+      "purpose": "",
+      "alt": "Commercial use",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Commercial use",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/styles.svg",
+      "subject": "Styles",
+      "purpose": "",
+      "alt": "Styles",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Styles",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#F6F2EA;--surface:#FFFFFF;--text:#26241E;--accent:#0E5A45;--on-accent:#FFFFFF;--accent-soft:#E4EDE7;--secondary:#A9803F;--line:#DDD5C6;--radius-panel:14px;--radius-control:8px;--chip-band:10px}body{background:var(--background);color:var(--text);font-family:'Karla','Segoe UI',sans-serif;line-height:1.6}h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:0}.ss-tool{background:var(--surface);border:1.5px solid var(--text);border-radius:var(--radius-panel)}.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-control);min-height:48px}.ss-primary:hover{background:#0B4836}.ss-primary:active{background:#093D2D;transform:translateY(1px)}.ss-primary[aria-disabled='true']{opacity:.45;cursor:not-allowed}.ss-secondary{background:var(--surface);border:1.5px solid var(--text);color:var(--text);border-radius:var(--radius-control);min-height:48px}.ss-secondary:hover{background:var(--accent-soft)}.ss-drop{border:1.5px dashed var(--text);border-radius:var(--radius-control);background:var(--background)}.ss-drop.is-over,.ss-drop:hover{border-style:solid;background:var(--accent-soft)}.chip{display:inline-flex;flex-direction:column;border:1.5px solid var(--line);border-radius:var(--radius-control);min-height:44px;overflow:hidden}.chip[aria-checked='true']{border-color:var(--text);transform:translateY(-2px)}.chip-band{height:var(--chip-band)}.chip-band.b1{background:#D8CFC0}.chip-band.b2{background:var(--secondary)}.chip-band.b3{background:var(--accent)}a:focus-visible,button:focus-visible,.chip:focus-visible,[role='radio']:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ss-progress{height:6px;background:var(--line);border-radius:3px}.ss-progress-fill{background:var(--accent);border-radius:3px}input[type='text'],input[type='email'],select,textarea{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius-control);color:var(--text)}input[type='text']:focus,input[type='email']:focus,select:focus,textarea:focus{border-color:var(--text);outline:none}select{appearance:none;padding-right:36px}select::after{content:'';position:absolute;right:12px;top:50%;width:10px;height:10px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:translateY(-70%) rotate(45deg)}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;transform:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "room-redesign"
+    "executableCapabilityIds": [
+      "room-redesign"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Redesign a room",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Help",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Service",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie Policy",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Redesign a room",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "AI Room Design is an independent site run by its owner and is not affiliated with any brand named on it. Renders are visualisations of style options, not construction documents or design advice.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
     ]
   }
-],
-  "footerNote": "AI Room Design is an independent site run by its owner and is not affiliated with any brand named on it. Renders are visualisations of style options, not construction documents or design advice."
 }
